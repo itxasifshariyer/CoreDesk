@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Employees - CoreDesk</title>
+    <link rel="stylesheet" href="../login.css" />
+  </head>
+  <body class="admin-layout">
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="header-left">
+        <a href="admin.dashboard.html" class="brand-box">
+          <div class="brand-icon">💻</div>
+          <div class="brand-text">
+            <h1>CoreDesk</h1>
+            <span>Computer Shop</span>
+          </div>
+        </a>
+        <div class="header-divider"></div>
+        <span class="panel-title">Admin Dashboard Panel</span>
+      </div>
+
+      <!-- User Profile -->
+      <div class="user-profile-trigger" onclick="goToAdminProfile()">
+        <div class="user-info">
+          <span class="user-role">Admin</span>
+          <span class="user-name">Asif Shariyer (ADM101)</span>
+        </div>
+        <div class="user-avatar">👤</div>
+        <span class="profile-chevron">▾</span>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="app-body">
+      <!-- Left Menu -->
+      <div class="sidebar">
+        <div class="sidebar-nav">
+          <a href="admin.dashboard.html" class="nav-item">Dashboard</a>
+          <a href="productreports.html" class="nav-item">Product Reports</a>
+          <a href="admin.manageemployees.html" class="nav-item active"
+            >Manage Employees</a
+          >
+          <a href="managecustomers.html" class="nav-item">Manage Customers</a>
+          <a href="salesreports.html" class="nav-item">Sales Reports</a>
+          <a href="settings.html" class="nav-item">Settings</a>
+        </div>
+
+        <div class="sidebar-footer">
+          <button type="button" class="sidebar-logout" onclick="handleLogout()">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="page-header">
+          <h2>Manage Employees</h2>
+          <p class="welcome-text">
+            Add, remove, or update staff positions and active statuses.
+          </p>
+        </div>
+
+        <!-- Employee Form & Table -->
+        <div class="content-panel">
+          <form class="emp-form" onsubmit="addEmployee(event)">
+            <input
+              type="text"
+              id="empName"
+              placeholder="Employee Full Name"
+              required
+            />
+
+            <select id="empPosition" required>
+              <option value="Senior Technician">Senior Technician</option>
+              <option value="Junior Technician">Junior Technician</option>
+              <option value="Sales Manager">Sales Manager</option>
+              <option value="Salesperson">Salesperson</option>
+              <option value="Inventory Specialist">Inventory Specialist</option>
+            </select>
+
+            <select id="empStatus" required>
+              <option value="Active">Active</option>
+              <option value="On Leave">On Leave</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+
+            <button type="submit" class="add-btn">+ Add Employee</button>
+          </form>
+
+          <div class="table-controls">
+            <input
+              type="text"
+              id="empSearch"
+              class="search-input"
+              placeholder="Search by ID, name, or position..."
+              oninput="filterEmployees()"
+            />
+            <span id="empCount" class="emp-count">Total: 0</span>
+          </div>
+
+          <table class="stock-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTableBody"></tbody>
+          </table>
+
+          <div class="action-footer">
+            <a href="admin.dashboard.html" class="back-btn"
+              >← Back to Dashboard</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="app-footer">
+      <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Admin Dashboard Panel</span>
+    </div>
+
+    <script src="../login.js"></script>
+  </body>
+</html>

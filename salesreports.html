@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Reports - CoreDesk</title>
+    <link rel="stylesheet" href="../login.css" />
+  </head>
+  <body class="admin-layout">
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="header-left">
+        <a href="admin.dashboard.html" class="brand-box">
+          <div class="brand-icon">💻</div>
+          <div class="brand-text">
+            <h1>CoreDesk</h1>
+            <span>Computer Shop</span>
+          </div>
+        </a>
+        <div class="header-divider"></div>
+        <span class="panel-title">Admin Dashboard Panel</span>
+      </div>
+
+      <!-- User Profile -->
+      <div class="user-profile-trigger" onclick="goToAdminProfile()">
+        <div class="user-info">
+          <span class="user-role">Admin</span>
+          <span class="user-name">Asif Shariyer (ADM101)</span>
+        </div>
+        <div class="user-avatar">👤</div>
+        <span class="profile-chevron">▾</span>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="app-body">
+      <!-- Left Menu -->
+      <div class="sidebar">
+        <div class="sidebar-nav">
+          <a href="admin.dashboard.html" class="nav-item">Dashboard</a>
+          <a href="productreports.html" class="nav-item">Product Reports</a>
+          <a href="admin.manageemployees.html" class="nav-item"
+            >Manage Employees</a
+          >
+          <a href="managecustomers.html" class="nav-item">Manage Customers</a>
+          <a href="salesreports.html" class="nav-item active">Sales Reports</a>
+          <a href="settings.html" class="nav-item">Settings</a>
+        </div>
+
+        <div class="sidebar-footer">
+          <button type="button" class="sidebar-logout" onclick="handleLogout()">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="page-header">
+          <h2>Sales Reports</h2>
+          <p class="welcome-text">
+            Track shop revenue, filter transactions, and record new sales.
+          </p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="dashboard-cards">
+          <div class="stat-card card-green">
+            <div class="stat-card-info">
+              <span class="stat-label">Total Revenue</span>
+              <span class="stat-value" id="totalRevenue">Tk 0.00</span>
+            </div>
+          </div>
+
+          <div class="stat-card card-purple">
+            <div class="stat-card-info">
+              <span class="stat-label">Total Transactions</span>
+              <span class="stat-value" id="totalTransactions">0 Orders</span>
+            </div>
+          </div>
+
+          <div class="stat-card card-blue">
+            <div class="stat-card-info">
+              <span class="stat-label">Units Sold</span>
+              <span class="stat-value" id="totalUnitsSold">0 Units</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sales Table & Form -->
+        <div class="content-panel">
+          <form class="sales-form" onsubmit="addSale(event)">
+            <input
+              type="text"
+              id="saleCustomer"
+              placeholder="Customer Name"
+              required
+            />
+            <input
+              type="text"
+              id="saleProduct"
+              placeholder="Product (e.g. RTX 4070)"
+              required
+            />
+
+            <select id="saleCategory" required>
+              <option value="Graphics Card">Graphics Card</option>
+              <option value="Processor">Processor</option>
+              <option value="Memory">Memory</option>
+              <option value="Storage">Storage</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+
+            <input
+              type="number"
+              id="saleQty"
+              placeholder="Qty"
+              min="1"
+              value="1"
+              required
+            />
+            <input
+              type="number"
+              id="saleAmount"
+              placeholder="Total (Tk)"
+              min="1"
+              step="0.01"
+              required
+            />
+
+            <select id="saleStatus" required>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+              <option value="Refunded">Refunded</option>
+            </select>
+
+            <button type="submit" class="add-btn">+ Record Sale</button>
+          </form>
+
+          <div class="table-controls sales-controls">
+            <input
+              type="text"
+              id="salesSearch"
+              class="search-input"
+              placeholder="Search by Order ID, customer, or product..."
+              oninput="filterSales()"
+            />
+
+            <select
+              id="salesCategoryFilter"
+              class="inline-select"
+              onchange="filterSales()"
+            >
+              <option value="All">All Categories</option>
+              <option value="Graphics Card">Graphics Card</option>
+              <option value="Processor">Processor</option>
+              <option value="Memory">Memory</option>
+              <option value="Storage">Storage</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+
+            <select
+              id="salesStatusFilter"
+              class="inline-select"
+              onchange="filterSales()"
+            >
+              <option value="All">All Statuses</option>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+              <option value="Refunded">Refunded</option>
+            </select>
+
+            <button type="button" class="print-btn" onclick="window.print()">
+              Print Report
+            </button>
+          </div>
+
+          <table class="stock-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Qty</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+          </table>
+
+          <div class="action-footer">
+            <a href="admin.dashboard.html" class="back-btn"
+              >← Back to Admin Dashboard</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="app-footer">
+      <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Admin Dashboard Panel</span>
+    </div>
+
+    <script src="../login.js"></script>
+  </body>
+</html>

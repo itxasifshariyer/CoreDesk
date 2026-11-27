@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Reports - CoreDesk</title>
+    <link rel="stylesheet" href="../login.css" />
+  </head>
+  <body class="admin-layout">
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="header-left">
+        <a href="admin.dashboard.html" class="brand-box">
+          <div class="brand-icon">💻</div>
+          <div class="brand-text">
+            <h1>CoreDesk</h1>
+            <span>Computer Shop</span>
+          </div>
+        </a>
+        <div class="header-divider"></div>
+        <span class="panel-title">Admin Dashboard Panel</span>
+      </div>
+
+      <!-- User Profile -->
+      <div class="user-profile-trigger" onclick="goToAdminProfile()">
+        <div class="user-info">
+          <span class="user-role">Admin</span>
+          <span class="user-name">Asif Shariyer (ADM101)</span>
+        </div>
+        <div class="user-avatar">👤</div>
+        <span class="profile-chevron">▾</span>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="app-body">
+      <!-- Left Menu -->
+      <div class="sidebar">
+        <div class="sidebar-nav">
+          <a href="admin.dashboard.html" class="nav-item">Dashboard</a>
+          <a href="productreports.html" class="nav-item active"
+            >Product Reports</a
+          >
+          <a href="admin.manageemployees.html" class="nav-item"
+            >Manage Employees</a
+          >
+          <a href="managecustomers.html" class="nav-item">Manage Customers</a>
+          <a href="salesreports.html" class="nav-item">Sales Reports</a>
+          <a href="settings.html" class="nav-item">Settings</a>
+        </div>
+
+        <div class="sidebar-footer">
+          <button type="button" class="sidebar-logout" onclick="handleLogout()">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="page-header">
+          <h2>Product Reports</h2>
+          <p class="welcome-text">
+            Monitor PC component inventory, stock levels, and add new products.
+          </p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="dashboard-cards product-kpi-grid">
+          <div class="stat-card card-purple">
+            <div class="stat-card-info">
+              <span class="stat-label">Total Stock Units</span>
+              <span class="stat-value" id="prodTotalUnits">0 Units</span>
+            </div>
+          </div>
+
+          <div class="stat-card card-blue">
+            <div class="stat-card-info">
+              <span class="stat-label">Total Products</span>
+              <span class="stat-value" id="prodTotalCount">0 Items</span>
+            </div>
+          </div>
+
+          <div class="stat-card card-amber">
+            <div class="stat-card-info">
+              <span class="stat-label">Low / Out of Stock</span>
+              <span class="stat-value" id="prodLowStock">0 Alerts</span>
+            </div>
+          </div>
+
+          <div class="stat-card card-green">
+            <div class="stat-card-info">
+              <span class="stat-label">Inventory Value</span>
+              <span class="stat-value" id="prodTotalValue">Tk 0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Form & Table -->
+        <div class="content-panel">
+          <form class="product-form" onsubmit="addProduct(event)">
+            <input
+              type="text"
+              id="prodName"
+              placeholder="Product Name (e.g. RTX 4070)"
+              required
+            />
+            <input
+              type="text"
+              id="prodBrand"
+              placeholder="Brand (e.g. ASUS, MSI)"
+              required
+            />
+
+            <select id="prodCategory" required>
+              <option value="Graphics Card">Graphics Card (GPU)</option>
+              <option value="Processor">Processor (CPU)</option>
+              <option value="RAM">RAM (Memory)</option>
+              <option value="SSD / Storage">SSD / Storage</option>
+              <option value="Motherboard">Motherboard</option>
+              <option value="Power Supply">Power Supply (PSU)</option>
+              <option value="Cooling">Cooling</option>
+              <option value="PC Case">PC Case</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Peripherals">Peripherals</option>
+            </select>
+
+            <input
+              type="number"
+              id="prodPrice"
+              placeholder="Price (Tk)"
+              min="1"
+              step="0.01"
+              required
+            />
+            <input
+              type="number"
+              id="prodStock"
+              placeholder="Stock Qty"
+              min="0"
+              required
+            />
+
+            <button type="submit" class="add-btn">+ Add Product</button>
+          </form>
+
+          <div class="table-controls sales-controls">
+            <input
+              type="text"
+              id="prodSearch"
+              class="search-input"
+              placeholder="Search by ID, product name, or brand..."
+              oninput="filterProducts()"
+            />
+
+            <select
+              id="prodCategoryFilter"
+              class="inline-select"
+              onchange="filterProducts()"
+            >
+              <option value="All">All Categories</option>
+              <option value="Graphics Card">Graphics Card (GPU)</option>
+              <option value="Processor">Processor (CPU)</option>
+              <option value="RAM">RAM (Memory)</option>
+              <option value="SSD / Storage">SSD / Storage</option>
+              <option value="Motherboard">Motherboard</option>
+              <option value="Power Supply">Power Supply (PSU)</option>
+              <option value="Cooling">Cooling</option>
+              <option value="PC Case">PC Case</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Peripherals">Peripherals</option>
+            </select>
+
+            <select
+              id="prodStockFilter"
+              class="inline-select"
+              onchange="filterProducts()"
+            >
+              <option value="All">All Stock Status</option>
+              <option value="In Stock">In Stock</option>
+              <option value="Low Stock">Low Stock (≤ 5)</option>
+              <option value="Out of Stock">Out of Stock</option>
+            </select>
+
+            <button type="button" class="print-btn" onclick="window.print()">
+              Print Report
+            </button>
+          </div>
+
+          <table class="stock-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Brand</th>
+                <th>Category</th>
+                <th>Unit Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+
+          <div class="action-footer">
+            <a href="admin.dashboard.html" class="back-btn"
+              >← Back to Admin Dashboard</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="app-footer">
+      <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Admin Dashboard Panel</span>
+    </div>
+
+    <script src="../login.js"></script>
+  </body>
+</html>

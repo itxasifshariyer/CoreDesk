@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings - CoreDesk</title>
+    <link rel="stylesheet" href="../login.css" />
+  </head>
+  <body class="admin-layout">
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="header-left">
+        <a href="admin.dashboard.html" class="brand-box">
+          <div class="brand-icon">💻</div>
+          <div class="brand-text">
+            <h1>CoreDesk</h1>
+            <span>Computer Shop</span>
+          </div>
+        </a>
+        <div class="header-divider"></div>
+        <span class="panel-title">Admin Dashboard Panel</span>
+      </div>
+
+      <!-- User Profile -->
+      <div class="user-profile-trigger" onclick="goToAdminProfile()">
+        <div class="user-info">
+          <span class="user-role">Admin</span>
+          <span class="user-name">Asif Shariyer (ADM101)</span>
+        </div>
+        <div class="user-avatar">👤</div>
+        <span class="profile-chevron">▾</span>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="app-body">
+      <!-- Left Menu -->
+      <div class="sidebar">
+        <div class="sidebar-nav">
+          <a href="admin.dashboard.html" class="nav-item">Dashboard</a>
+          <a href="productreports.html" class="nav-item">Product Reports</a>
+          <a href="admin.manageemployees.html" class="nav-item"
+            >Manage Employees</a
+          >
+          <a href="managecustomers.html" class="nav-item">Manage Customers</a>
+          <a href="salesreports.html" class="nav-item">Sales Reports</a>
+          <a href="settings.html" class="nav-item active">Settings</a>
+        </div>
+
+        <div class="sidebar-footer">
+          <button type="button" class="sidebar-logout" onclick="handleLogout()">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="page-header">
+          <h2>Admin Settings</h2>
+          <p class="welcome-text">
+            Manage your computer shop details, inventory alerts, and admin
+            security.
+          </p>
+        </div>
+
+        <div class="content-panel">
+          <!-- Shop Info -->
+          <form
+            id="shopSettingsForm"
+            class="settings-section"
+            onsubmit="saveShopSettings(event)"
+          >
+            <h3 class="section-title">Shop Information</h3>
+            <div class="settings-grid">
+              <div class="input-group">
+                <label for="shopName">Shop Name:</label>
+                <input
+                  type="text"
+                  id="shopName"
+                  value="CoreDesk Computer Shop"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="shopEmail">Support Email:</label>
+                <input
+                  type="email"
+                  id="shopEmail"
+                  value="support@coredesk.com"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="shopPhone">Contact Phone:</label>
+                <input
+                  type="text"
+                  id="shopPhone"
+                  value="+880 1700-000000"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="shopAddress">Shop Address:</label>
+                <input
+                  type="text"
+                  id="shopAddress"
+                  value="IDB Bhaban, Agargaon, Dhaka"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="shopCurrency">Currency:</label>
+                <select id="shopCurrency">
+                  <option value="Tk" selected>BDT (Tk)</option>
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="shopTax">Default VAT / Tax (%):</label>
+                <input
+                  type="number"
+                  id="shopTax"
+                  value="5"
+                  min="0"
+                  max="100"
+                  step="0.5"
+                  required
+                />
+              </div>
+            </div>
+            <button type="submit" class="add-btn">Save Shop Info</button>
+          </form>
+
+          <!-- Inventory & Preferences -->
+          <form
+            id="prefSettingsForm"
+            class="settings-section"
+            onsubmit="savePreferences(event)"
+          >
+            <h3 class="section-title">Inventory & System Preferences</h3>
+            <div class="settings-grid">
+              <div class="input-group">
+                <label for="lowStockLimit"
+                  >Low Stock Alert Threshold (Units):</label
+                >
+                <input
+                  type="number"
+                  id="lowStockLimit"
+                  value="5"
+                  min="1"
+                  max="50"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="warrantyPeriod"
+                  >Default Component Warranty (Months):</label
+                >
+                <input
+                  type="number"
+                  id="warrantyPeriod"
+                  value="12"
+                  min="0"
+                  max="60"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="lowStockAlertToggle" checked />
+                Show low stock warnings on Admin Dashboard
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="autoInvoiceToggle" checked />
+                Auto-generate Order IDs for new sales
+              </label>
+            </div>
+            <button type="submit" class="add-btn">Save Preferences</button>
+          </form>
+
+          <!-- Admin Password -->
+          <form
+            id="securitySettingsForm"
+            class="settings-section"
+            onsubmit="updateAdminPassword(event)"
+          >
+            <h3 class="section-title">Admin Account Security</h3>
+            <div class="settings-grid">
+              <div class="input-group">
+                <label for="adminIdDisplay">Admin User ID:</label>
+                <input
+                  type="text"
+                  id="adminIdDisplay"
+                  value="ADM101"
+                  readonly
+                  class="readonly-input"
+                />
+              </div>
+              <div class="input-group">
+                <label for="currentPassword">Current Password:</label>
+                <input
+                  type="password"
+                  id="currentPassword"
+                  placeholder="Enter current password"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="newPassword">New Password:</label>
+                <input
+                  type="password"
+                  id="newPassword"
+                  placeholder="Enter new password"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="confirmPassword">Confirm New Password:</label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  placeholder="Confirm new password"
+                  required
+                />
+              </div>
+            </div>
+            <button type="submit" class="add-btn">Update Password</button>
+          </form>
+
+          <!-- Data Reset -->
+          <div class="settings-section danger-zone">
+            <h3 class="section-title">Data Management</h3>
+            <p class="danger-text">
+              Reset all saved employees, sales records, products, and settings
+              back to the default dummy data.
+            </p>
+            <button type="button" class="delete-btn" onclick="resetAllData()">
+              Reset Demo Data
+            </button>
+          </div>
+
+          <div class="action-footer">
+            <a href="admin.dashboard.html" class="back-btn"
+              >← Back to Admin Dashboard</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="app-footer">
+      <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Admin Dashboard Panel</span>
+    </div>
+
+    <script src="../login.js"></script>
+  </body>
+</html>
