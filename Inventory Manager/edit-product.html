@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edit Product - CoreDesk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo">💻</div>
+        <div class="brand-name">
+          <strong>CoreDesk</strong>
+          <span>Computer Shop</span>
+        </div>
+        <p class="header-panel-name">Inventory Manager Panel</p>
+      </div>
+      <div class="header-user">
+        <div class="user-details">
+          <strong>Inventory Manager</strong>
+          <small>Anik Ahmed (INV101)</small>
+        </div>
+        <a
+          href="profile.html"
+          class="user-avatar"
+          title="View Profile"
+          aria-label="View Inventory Manager Profile"
+          ><img src="pics/user-face.png" alt="Profile"
+        /></a>
+        <a href="profile.html" class="profile-arrow" title="View Profile">▾</a>
+      </div>
+    </header>
+    <div class="page-layout">
+      <aside class="sidebar">
+        <a class="side-link" href="dashboard.html">Dashboard</a>
+        <a class="side-link" href="add-product.html">Add Product</a>
+        <a
+          class="side-link active"
+          href="manage-products.html"
+          aria-current="page"
+          >Manage Products</a
+        >
+        <a class="side-link" href="stock.html">Stock</a>
+        <a class="side-link" href="suppliers.html">Suppliers</a>
+        <a class="side-link" href="low-stock.html">Low Stock</a>
+        <a class="side-link" href="settings.html">Settings</a>
+        <div class="sidebar-bottom">
+          <a class="logout-link" href="login.html">⇥ &nbsp; Log Out</a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="page-heading">
+          <h2>Edit Product</h2>
+          <p>Update product details and stock information.</p>
+        </div>
+        <div class="box">
+          <h3>Product Information</h3>
+          <form action="#" onsubmit="return editValidation();" novalidate>
+            <label>Product ID:</label>
+            <input id="productId" value="PRD101" readonly />
+            <div class="two-columns">
+              <div>
+                <label>Product Name:</label
+                ><input
+                  id="productName"
+                  value="NVIDIA RTX 4070 12GB"
+                  required
+                />
+              </div>
+              <div>
+                <label>Brand:</label><input id="brand" value="ASUS" required />
+              </div>
+            </div>
+            <div class="two-columns">
+              <div>
+                <label>Category:</label>
+                <select id="category">
+                  <option>Graphics Card</option>
+                  <option>Processor</option>
+                  <option>RAM</option>
+                  <option>Storage</option>
+                  <option>Motherboard</option>
+                </select>
+              </div>
+              <div>
+                <label>Supplier:</label>
+                <select id="supplier">
+                  <option>Tech Source Ltd.</option>
+                  <option>Digital Parts BD</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-columns">
+              <div>
+                <label>Price (Tk):</label
+                ><input type="number" id="price" value="72000" required />
+              </div>
+              <div>
+                <label>Quantity:</label
+                ><input type="number" id="quantity" value="3" required />
+              </div>
+            </div>
+            <p id="editMessage" class="message"></p>
+            <div class="buttons">
+              <button type="submit">Update Product</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <span>&copy; 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Inventory Manager Panel</span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inventory Manager Profile - CoreDesk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo">💻</div>
+        <div class="brand-name">
+          <strong>CoreDesk</strong>
+          <span>Computer Shop</span>
+        </div>
+        <p class="header-panel-name">Inventory Manager Panel</p>
+      </div>
+      <div class="header-user">
+        <div class="user-details">
+          <strong>Inventory Manager</strong>
+          <small>Anik Ahmed (INV101)</small>
+        </div>
+        <a
+          href="profile.html"
+          class="user-avatar"
+          title="View Profile"
+          aria-label="View Inventory Manager Profile"
+          ><img src="pics/user-face.png" alt="Profile"
+        /></a>
+        <a href="profile.html" class="profile-arrow" title="View Profile">▾</a>
+      </div>
+    </header>
+    <div class="page-layout">
+      <aside class="sidebar">
+        <a class="side-link" href="dashboard.html">Dashboard</a>
+        <a class="side-link" href="add-product.html">Add Product</a>
+        <a class="side-link" href="manage-products.html">Manage Products</a>
+        <a class="side-link" href="stock.html">Stock</a>
+        <a class="side-link" href="suppliers.html">Suppliers</a>
+        <a class="side-link" href="low-stock.html">Low Stock</a>
+        <a class="side-link" href="settings.html">Settings</a>
+        <div class="sidebar-bottom">
+          <a class="logout-link" href="login.html">⇥ &nbsp; Log Out</a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="page-heading">
+          <h2>Inventory Manager Profile</h2>
+          <p>View and update your inventory manager account details.</p>
+        </div>
+        <div class="content-card profile-card">
+          <div class="profile-top">
+            <div class="big-avatar">
+              <img src="pics/user-face.png" alt="Profile" />
+            </div>
+            <div>
+              <h3>Anik Ahmed</h3>
+              <p>Inventory Manager • ID: INV101</p>
+            </div>
+            <span class="active-label">Active</span>
+          </div>
+          <div class="box">
+            <h3>Personal &amp; Account Information</h3>
+            <form action="#" onsubmit="return profileValidation();" novalidate>
+              <div class="two-columns">
+                <div>
+                  <label>Inventory Manager ID:</label
+                  ><input type="text" value="INV101" readonly />
+                </div>
+                <div>
+                  <label>Full Name:</label
+                  ><input
+                    type="text"
+                    id="fullName"
+                    value="Anik Ahmed"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="two-columns">
+                <div>
+                  <label>Role:</label
+                  ><input type="text" value="Inventory Manager" readonly />
+                </div>
+                <div>
+                  <label>Email Address:</label
+                  ><input
+                    type="email"
+                    id="email"
+                    value="inventory@coredesk.com"
+                    required
+                  />
+                </div>
+              </div>
+              <p id="profileMessage" class="message"></p>
+              <div class="buttons">
+                <button type="submit">Save Profile</button>
+                <a href="settings.html" class="outline-link">Change Password</a>
+              </div>
+            </form>
+          </div>
+          <a href="dashboard.html" class="outline-link">← Back to Dashboard</a>
+        </div>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <span>&copy; 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Inventory Manager Panel</span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

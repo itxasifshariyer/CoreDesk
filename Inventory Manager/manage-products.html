@@ -1,0 +1,286 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manage Products - CoreDesk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo">💻</div>
+        <div class="brand-name">
+          <strong>CoreDesk</strong>
+          <span>Computer Shop</span>
+        </div>
+        <p class="header-panel-name">Inventory Manager Panel</p>
+      </div>
+      <div class="header-user">
+        <div class="user-details">
+          <strong>Inventory Manager</strong>
+          <small>Anik Ahmed (INV101)</small>
+        </div>
+        <a
+          href="profile.html"
+          class="user-avatar"
+          title="View Profile"
+          aria-label="View Inventory Manager Profile"
+          ><img src="pics/user-face.png" alt="Profile"
+        /></a>
+        <a href="profile.html" class="profile-arrow" title="View Profile">▾</a>
+      </div>
+    </header>
+    <div class="page-layout">
+      <aside class="sidebar">
+        <a class="side-link" href="dashboard.html">Dashboard</a>
+        <a class="side-link" href="add-product.html">Add Product</a>
+        <a
+          class="side-link active"
+          href="manage-products.html"
+          aria-current="page"
+          >Manage Products</a
+        >
+        <a class="side-link" href="stock.html">Stock</a>
+        <a class="side-link" href="suppliers.html">Suppliers</a>
+        <a class="side-link" href="low-stock.html">Low Stock</a>
+        <a class="side-link" href="settings.html">Settings</a>
+        <div class="sidebar-bottom">
+          <a class="logout-link" href="login.html">⇥ &nbsp; Log Out</a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="page-heading">
+          <h2>Manage Products</h2>
+          <p>View, search, edit and manage inventory products.</p>
+        </div>
+        <table class="summary">
+          <tr>
+            <td><strong>Products</strong><span>7 Items</span></td>
+            <td><strong>Total Stock</strong><span>64 Units</span></td>
+            <td><strong>Low Stock</strong><span class="low">3 Alerts</span></td>
+          </tr>
+        </table>
+        <div class="content-card">
+          <div class="search-row">
+            <input
+              type="text"
+              id="search"
+              placeholder="Search by ID, name or brand"
+              onkeyup="searchProduct()"
+            />
+            <select id="filter" onchange="searchProduct()">
+              <option value="">All Categories</option>
+              <option>Graphics Card</option>
+              <option>Processor</option>
+              <option>RAM</option>
+              <option>Storage</option>
+              <option>Motherboard</option>
+              <option>Power Supply</option>
+            </select>
+          </div>
+          <div class="table-area">
+            <table class="data-table" id="productTable">
+              <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Brand</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+              <tr>
+                <td>PRD107</td>
+                <td>NVIDIA RTX 3060 12GB</td>
+                <td>MSI</td>
+                <td>Graphics Card</td>
+                <td>Tk 56000</td>
+                <td>12</td>
+                <td class="good">In Stock</td>
+                <td>
+                  <button
+                    type="button"
+                    class="secondary small"
+                    onclick="window.location.href = 'edit-product.html'"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="danger small"
+                    onclick="deleteProduct(this)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD101</td>
+                <td>NVIDIA RTX 4070 12GB</td>
+                <td>ASUS</td>
+                <td>Graphics Card</td>
+                <td>Tk 72000</td>
+                <td>3</td>
+                <td class="low">Low Stock</td>
+                <td>
+                  <button
+                    type="button"
+                    class="secondary small"
+                    onclick="window.location.href = 'edit-product.html'"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="danger small"
+                    onclick="deleteProduct(this)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD102</td>
+                <td>Ryzen 7 7800X3D</td>
+                <td>AMD</td>
+                <td>Processor</td>
+                <td>Tk 46500</td>
+                <td>16</td>
+                <td class="good">In Stock</td>
+                <td>
+                  <button
+                    type="button"
+                    class="secondary small"
+                    onclick="window.location.href = 'edit-product.html'"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="danger small"
+                    onclick="deleteProduct(this)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD103</td>
+                <td>Vengeance DDR5 32GB</td>
+                <td>Corsair</td>
+                <td>RAM</td>
+                <td>Tk 14000</td>
+                <td>3</td>
+                <td class="low">Low Stock</td>
+                <td>
+                  <button
+                    type="button"
+                    class="secondary small"
+                    onclick="window.location.href = 'edit-product.html'"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="danger small"
+                    onclick="deleteProduct(this)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD104</td>
+                <td>990 Pro 2TB NVMe SSD</td>
+                <td>Samsung</td>
+                <td>Storage</td>
+                <td>Tk 21000</td>
+                <td>21</td>
+                <td class="good">In Stock</td>
+                <td>
+                  <button
+                    type="button"
+                    class="secondary small"
+                    onclick="window.location.href = 'edit-product.html'"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="danger small"
+                    onclick="deleteProduct(this)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD105</td>
+                <td>MAG B650 Tomahawk WiFi</td>
+                <td>MSI</td>
+                <td>Motherboard</td>
+                <td>Tk 28500</td>
+                <td>9</td>
+                <td class="good">In Stock</td>
+                <td>
+                  <button
+                    type="button"
+                    class="secondary small"
+                    onclick="window.location.href = 'edit-product.html'"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="danger small"
+                    onclick="deleteProduct(this)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD106</td>
+                <td>RM850e 850W 80+ Gold</td>
+                <td>Corsair</td>
+                <td>Power Supply</td>
+                <td>Tk 15500</td>
+                <td>0</td>
+                <td class="low">Out of Stock</td>
+                <td>
+                  <button
+                    type="button"
+                    class="secondary small"
+                    onclick="window.location.href = 'edit-product.html'"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="danger small"
+                    onclick="deleteProduct(this)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </table>
+          </div>
+          <p id="tableMessage" class="message"></p>
+          <div class="buttons">
+            <form action="add-product.html">
+              <button type="submit">+ Add New Product</button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <span>&copy; 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Inventory Manager Panel</span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
