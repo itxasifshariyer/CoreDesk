@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Create Sale - CoreDesk</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="Salesman.js" defer></script>
+    </head>
+    <body>
+        <div class="top-header">
+            <div class="brand">
+                <div class="brand-logo">💻</div>
+                <div class="brand-name">
+                    <strong>CoreDesk</strong>
+                    <span>Computer Shop</span>
+                </div>
+                <div class="header-panel-name">Salesman Panel</div>
+            </div>
+            <div class="header-user">
+                <div class="user-details">
+                    <strong>Salesman</strong>
+                    <small id="account-name"></small>
+                </div>
+                <div class="user-avatar avatar">S</div>
+            </div>
+        </div>
+        <div class="page-layout">
+            <nav class="sidebar" label="Salesman menu">
+                <div id="salesman-menu">
+                    <a href="Sales-dashboard.html" class="side-link">Dashboard</a>
+                    <a href="products.html" class="side-link">View Products</a>
+                    <a href="create-sale.html" class="side-link active">Create Sale</a>
+                    <a href="sales-history.html" class="side-link">Sales History</a>
+                    <a href="customers.html" class="side-link">Customers</a>
+                    <a href="profile.html" class="side-link">Profile</a>
+                </div>
+                <form class="sidebar-bottom logout" action="login.html" id="logout-form">
+                    <div class="buttons">
+                        <button type="submit" class="secondary">Log Out</button>
+                    </div>
+                </form>
+            </nav>
+            <div class="main">
+                <div class="page-heading">
+                    <h2>Create Sale</h2>
+                    <p>Record a customer purchase.</p>
+                </div>
+                <div class="two-columns">
+                    <div class="content-card">
+                        <h3>Sale Details</h3>
+                        <form id="sale-form">
+                            <label for="customer">Customer</label>
+                            <select id="customer" name="customer" required>
+                                <option value="">Select Customer</option>
+                            </select>
+                            <label for="product">Product</label>
+                            <select id="product" name="product" required>
+                                <option value="">Select Product</option>
+                                <option value="101">Wireless Mouse</option>
+                                <option value="102">Mechanical Keyboard</option>
+                                <option value="103">USB Flash Drive 64GB</option>
+                                <option value="104">Gaming Headphone</option>
+                                <option value="105">SSD 256GB</option>
+                                <option value="106">Webcam HD 1080p</option>
+                            </select>
+                            <label for="quantity">Quantity</label>
+                            <input type="number" id="quantity" name="quantity" min="1" required>
+                            <label for="payment">Payment Method</label>
+                            <select id="payment" name="payment" required>
+                                <option value="">Select Payment Method</option>
+                                <option value="cash">Cash</option>
+                                <option value="bkash">bKash</option>
+                                <option value="card">Card</option>
+                            </select>
+                            <p id="sale-total">Total: 0 Tk</p>
+                            <div class="buttons">
+                                <button type="submit">Create Sale</button>
+                                <button class="secondary" type="reset">Reset</button>
+                            </div>
+                            <p id="form-message" role="status"></p>
+                        </form>
+                    </div>
+                    <div class="content-card" id="add-customer-panel">
+                        <h3>New Customer</h3>
+                        <form id="add-customer" class="management-form">
+                            <label for="add-customer-name">Customer name</label>
+                            <input id="add-customer-name" name="name" type="text" maxlength="100" required>
+                            <label for="add-customer-email">Email</label>
+                            <input id="add-customer-email" name="email" type="email" maxlength="254" required>
+                            <label for="add-customer-phone">Phone</label>
+                            <input id="add-customer-phone" name="phone" type="tel" maxlength="25" placeholder="01712345678" required>
+                            <div class="buttons">
+                                <button type="submit">Add Customer to Sale</button>
+                            </div>
+                            <p class="feedback message" role="status"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="site-footer">
+            <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+            <span>Salesman Panel</span>
+        </div>
+    </body>
+</html>

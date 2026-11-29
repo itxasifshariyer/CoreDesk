@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>View Products - CoreDesk</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="Salesman.js" defer></script>
+    </head>
+    <body>
+        <div class="top-header">
+            <div class="brand">
+                <div class="brand-logo">💻</div>
+                <div class="brand-name">
+                    <strong>CoreDesk</strong>
+                    <span>Computer Shop</span>
+                </div>
+                <div class="header-panel-name">Salesman Panel</div>
+            </div>
+            <div class="header-user">
+                <div class="user-details">
+                    <strong>Salesman</strong>
+                    <small id="account-name"></small>
+                </div>
+                <div class="user-avatar avatar" >S</div>
+            </div>
+        </div>
+        <div class="page-layout">
+            <nav class="sidebar" label="Salesman menu">
+                <div id="salesman-menu">
+                    <a href="Sales-dashboard.html" class="side-link">Dashboard</a>
+                    <a href="products.html" class="side-link active">View Products</a>
+                    <a href="create-sale.html" class="side-link">Create Sale</a>
+                    <a href="sales-history.html" class="side-link">Sales History</a>
+                    <a href="customers.html" class="side-link">Customers</a>
+                    <a href="profile.html" class="side-link">Profile</a>
+                </div>
+                <form class="sidebar-bottom logout" action="login.html" id="logout-form">
+                    <div class="buttons">
+                        <button type="submit" class="secondary">Log Out</button>
+                    </div>
+                </form>
+            </nav>
+            <div class="main">
+                <div class="page-heading">
+                    <h2>View Products</h2>
+                    <p>Browse products, prices, and available stock.</p>
+                </div>
+                <div class="two-columns">
+                    <div class="content-card" id="add-product-panel">
+                        <h3>Add Product</h3>
+                        <form id="add-product" class="management-form">
+                            <label for="add-product-name">Product name</label>
+                            <input id="add-product-name" name="name" type="text" maxlength="100" required>
+                            <label for="add-product-category">Category</label>
+                            <select id="add-product-category" name="category" required>
+                                <option value="">Choose a category</option>
+                            </select>
+                            <label for="add-product-price">Unit price (Tk)</label>
+                            <input id="add-product-price" name="price" type="number" min="0.01" max="999999999" step="0.01" required>
+                            <label for="add-product-stock">Quantity in stock</label>
+                            <input id="add-product-stock" name="stock" type="number" min="0" max="999999999" step="1" required>
+                            <div class="buttons">
+                                <button type="submit">Add Product</button>
+                            </div>
+                            <p class="feedback message" role="status"></p>
+                        </form>
+                    </div>
+                    <div class="content-card" id="update-product-panel">
+                        <h3>Update Product Info</h3>
+                        <form id="update-product" class="management-form">
+                            <label for="update-product-record">Select product</label>
+                            <select id="update-product-record" name="record" required>
+                                <option value="">Choose a product</option>
+                            </select>
+                            <label for="update-product-name">Product name</label>
+                            <input id="update-product-name" name="name" type="text" maxlength="100" required>
+                            <label for="update-product-category">Category</label>
+                            <select id="update-product-category" name="category" required>
+                                <option value="">Choose a category</option>
+                            </select>
+                            <label for="update-product-price">Unit price (Tk)</label>
+                            <input id="update-product-price" name="price" type="number" min="0.01" max="999" step="0.01" required>
+                            <div class="buttons">
+                                <button type="submit">Save Product Info</button>
+                            </div>
+                            <p class="feedback message" role="status"></p>
+                        </form>
+                    </div>
+                </div>
+                <div class="two-columns">
+                    <div class="content-card" id="update-stock-panel">
+                        <h3>Update Stock</h3>
+                        <form id="update-stock" class="management-form">
+                            <label for="update-stock-record">Select product</label>
+                            <select id="update-stock-record" name="record" required>
+                                <option value="">Choose a product</option>
+                            </select>
+                            <label for="update-stock-stock">New quantity in stock</label>
+                            <input id="update-stock-stock" name="stock" type="number" min="0" max="999" step="1" required>
+                            <div class="buttons">
+                                <button type="submit">Save Stock</button>
+                            </div>
+                            <p class="feedback message" role="status"></p>
+                        </form>
+                    </div>
+                    <div class="content-card" id="add-category-panel">
+                        <h3>Add Category</h3>
+                        <form id="add-category" class="management-form">
+                            <label for="category-name">Category name</label>
+                            <input id="category-name" name="name" type="text" maxlength="60" placeholder="e.g. Monitors" required>
+                            <div class="buttons">
+                                <button type="submit">Add Category</button>
+                            </div>
+                            <p class="feedback message" role="status"></p>
+                        </form>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <form class="search-form" data-table="products-table" role="search">
+                        <label for="search">Search products</label>
+                        <div class="search-row">
+                            <input type="search" id="search" name="search" placeholder="Enter a product name, ID, or category">
+                            <button type="submit">Search</button>
+                            <button type="reset" class="secondary">Clear</button>
+                        </div>
+                        <p class="search-status message" role="status"></p>
+                    </form>
+                    <div class="table-area">
+                        <table id="products-table" class="data-table">
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                            </tr>
+                            <tr>
+                                <td>101</td>
+                                <td>Wireless Mouse</td>
+                                <td>Accessories</td>
+                                <td>850 Tk</td>
+                                <td>25</td>
+                            </tr>
+                            <tr>
+                                <td>102</td>
+                                <td>Mechanical Keyboard</td>
+                                <td>Accessories</td>
+                                <td>2500 Tk</td>
+                                <td>15</td>
+                            </tr>
+                            <tr>
+                                <td>103</td>
+                                <td>USB Flash Drive 64GB</td>
+                                <td>Storage</td>
+                                <td>750 Tk</td>
+                                <td>30</td>
+                            </tr>
+                            <tr>
+                                <td>104</td>
+                                <td>Gaming Headphone</td>
+                                <td>Audio</td>
+                                <td>1800 Tk</td>
+                                <td>12</td>
+                            </tr>
+                            <tr>
+                                <td>105</td>
+                                <td>SSD 256GB</td>
+                                <td>Storage</td>
+                                <td>2800 Tk</td>
+                                <td>20</td>
+                            </tr>
+                            <tr>
+                                <td>106</td>
+                                <td>Webcam HD 1080p</td>
+                                <td>Accessories</td>
+                                <td>2200 Tk</td>
+                                <td>8</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="site-footer">
+            <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+            <span>Salesman Panel</span>
+        </div>
+    </body>
+</html>

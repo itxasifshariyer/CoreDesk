@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sales History - CoreDesk</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="Salesman.js" defer></script>
+    </head>
+    <body>
+        <div class="top-header">
+            <div class="brand">
+                <div class="brand-logo">💻</div>
+                <div class="brand-name">
+                    <strong>CoreDesk</strong>
+                    <span>Computer Shop</span>
+                </div>
+                <div class="header-panel-name">Salesman Panel</div>
+            </div>
+            <div class="header-user">
+                <div class="user-details">
+                    <strong>Salesman</strong>
+                    <small id="account-name"></small>
+                </div>
+                <div class="user-avatar avatar">S</div>
+            </div>
+        </div>
+        <div class="page-layout">
+            <nav class="sidebar" label="Salesman menu">
+                <div id="salesman-menu">
+                    <a href="Sales-dashboard.html" class="side-link">Dashboard</a>
+                    <a href="products.html" class="side-link">View Products</a>
+                    <a href="create-sale.html" class="side-link">Create Sale</a>
+                    <a href="sales-history.html" class="side-link active">Sales History</a>
+                    <a href="customers.html" class="side-link">Customers</a>
+                    <a href="profile.html" class="side-link">Profile</a>
+                </div>
+                <form class="sidebar-bottom logout" action="login.html" id="logout-form">
+                    <div class="buttons">
+                        <button type="submit" class="secondary">Log Out</button>
+                    </div>
+                </form>
+            </nav>
+            <div class="main">
+                <div class="page-heading">
+                    <h2>Sales History</h2>
+                    <p>View previous sales and transactions.</p>
+                </div>
+                <div class="content-card">
+                    <form class="search-form" data-table="sales-history-table" role="search">
+                        <label for="search">Search sales</label>
+                        <div class="search-row">
+                            <input type="search" id="search" name="search">
+                            <button type="submit">Search</button>
+                            <button type="reset" class="secondary">Clear</button>
+                        </div>
+                        <p class="search-status message" role="status"></p>
+                    </form>
+                    <div class="table-area">
+                        <table id="sales-history-table" class="data-table">
+                            <tr>
+                                <th>Sale ID</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Total Price</th>
+                                <th>Payment Method</th>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>2026-11-15</td>
+                                <td>Rahim Ahmed</td>
+                                <td>Wireless Mouse</td>
+                                <td>2</td>
+                                <td>1700 Tk</td>
+                                <td>Cash</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>2026-11-16</td>
+                                <td>Karim Hasan</td>
+                                <td>Mechanical Keyboard</td>
+                                <td>1</td>
+                                <td>2500 Tk</td>
+                                <td>bKash</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>2026-11-17</td>
+                                <td>Nusrat Jahan</td>
+                                <td>USB Flash Drive 64GB</td>
+                                <td>3</td>
+                                <td>2250 Tk</td>
+                                <td>Card</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>2026-11-18</td>
+                                <td>Tanvir Islam</td>
+                                <td>Gaming Headphone</td>
+                                <td>1</td>
+                                <td>1800 Tk</td>
+                                <td>Cash</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>2026-11-19</td>
+                                <td>Farhana Akter</td>
+                                <td>SSD 256GB</td>
+                                <td>2</td>
+                                <td>5600 Tk</td>
+                                <td>bKash</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>2026-11-20</td>
+                                <td>Sakib Hossain</td>
+                                <td>Webcam HD 1080p</td>
+                                <td>1</td>
+                                <td>2200 Tk</td>
+                                <td>Card</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="site-footer">
+            <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+            <span>Salesman Panel</span>
+        </div>
+    </body>
+</html>
