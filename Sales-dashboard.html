@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Dashboard - CoreDesk</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="Salesman.js" defer></script>
+       
+    </head>
+    <body>
+        <div class="top-header">
+            <div class="brand">
+                <div class="brand-logo">💻</div>
+                <div class="brand-name">
+                    <strong>CoreDesk</strong>
+                    <span>Computer Shop</span>
+                </div>
+                <div class="header-panel-name">Salesman Panel</div>
+            </div>
+            <div class="header-user">
+                <div class="user-details">
+                    <strong>Salesman</strong>
+                    <small id="account-name"></small>
+                </div>
+                <div class="user-avatar avatar">S</div>
+            </div>
+        </div>
+        <div class="page-layout">
+            <nav class="sidebar" label="Salesman menu">
+                <div id="salesman-menu">
+                    <a href="Sales-dashboard.html" class="side-link active">Dashboard</a>
+                    <a href="products.html" class="side-link">View Products</a>
+                    <a href="create-sale.html" class="side-link">Create Sale</a>
+                    <a href="sales-history.html" class="side-link">Sales History</a>
+                    <a href="customers.html" class="side-link">Customers</a>
+                    <a href="profile.html" class="side-link">Profile</a>
+                </div>
+                <form class="sidebar-bottom logout" action="login.html" id="logout-form">
+                    <div class="buttons">
+                        <button type="submit" class="secondary">Log Out</button>
+                    </div>
+                </form>
+            </nav>
+            <div class="main">
+                <div class="page-heading">
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here is your sales overview.</p>
+                </div>
+                <h3>Sales Overview</h3>
+                <table class="summary" label="Sales overview">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Today's Sales</strong>
+                                <span id="today-sales">0 Tk</span>
+                            </td>
+                            <td>
+                                <strong>Total Orders</strong>
+                                <span id="order-count">6 Orders</span>
+                            </td>
+                            <td>
+                                <strong>Available Products</strong>
+                                <span id="product-count">6 Items</span>
+                            </td>
+                            <td>
+                                <strong>Customers</strong>
+                                <span id="customer-count">6 Customers</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="content-card">
+                    <div class="card-title-row">
+                        <h3>Recent Sales</h3>
+                        <a class="outline-link" href="sales-history.html">View All</a>
+                    </div>
+                    <div class="table-area">
+                        <table id="recent-sales" class="data-table">
+                            <tr>
+                                <th>Sale ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Sakib Hossain</td>
+                                <td>Webcam HD 1080p</td>
+                                <td>2200 Tk</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Farhana Akter</td>
+                                <td>SSD 256GB</td>
+                                <td>5600 Tk</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Tanvir Islam</td>
+                                <td>Gaming Headphone</td>
+                                <td>1800 Tk</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="site-footer">
+            <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+            <span>Salesman Panel</span>
+        </div>
+    </body>
+</html>
