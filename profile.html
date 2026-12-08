@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Profile - CoreDesk</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+    </head>
+    <body>
+        <div class="top-header">
+            <div class="brand">
+                <div class="brand-logo">💻</div>
+                <div class="brand-name">
+                    <strong>CoreDesk</strong>
+                    <span>Computer Shop</span>
+                </div>
+                <div class="header-panel-name">Salesman Panel</div>
+            </div>
+            <div class="header-user">
+                <div class="user-details">
+                    <strong>Salesman</strong>
+                    <small id="account-name"></small>
+                </div>
+                <div class="user-avatar avatar">S</div>
+            </div>
+        </div>
+        <div class="page-layout">
+            <nav class="sidebar" label="Salesman menu">
+                <div id="salesman-menu">
+                    <a href="Sales-dashboard.html" class="side-link">Dashboard</a>
+                    <a href="products.html" class="side-link">View Products</a>
+                    <a href="create-sale.html" class="side-link">Create Sale</a>
+                    <a href="sales-history.html" class="side-link">Sales History</a>
+                    <a href="customers.html" class="side-link">Customers</a>
+                    <a href="profile.html" class="side-link active">Profile</a>
+                </div>
+                <form class="sidebar-bottom logout" action="login.html" id="logout-form">
+                    <div class="buttons">
+                        <button type="submit" class="secondary">Log Out</button>
+                    </div>
+                </form>
+            </nav>
+            <div class="main">
+                <div class="page-heading">
+                    <h2>My Profile</h2>
+                    <p>Salesperson signed in to this session.</p>
+                </div>
+<div class="profile-photo">
+    <h3>Profile Picture</h3>
+
+    <div class="profile-picture">
+        <img src="SALESMAN.png" alt="Salesman Profile Picture">
+    </div>
+
+    <h3>Sales Man</h3>
+    <p>Salesperson</p>
+</div>
+
+                <div class="content-card profile-card">
+                   <table class="data-table" >
+    <tr>
+        <td>Name</td>
+        <td>Sales Man</td>
+    </tr>
+    <tr>
+        <td>Employee ID</td>
+        <td>SALES101</td>
+    </tr>
+    <tr>
+        <td>Role</td>
+        <td>Salesman</td>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td id="profile-email">Salesman@coredesk.com</td>
+    </tr>
+    <tr>
+        <td>Phone</td>
+        <td id="profile-phone">0198626455</td>
+    </tr>
+</table>
+                </div>
+            </div>
+        </div>
+        <div class="site-footer">
+            <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+            <span>Salesman Panel</span>
+        </div>
+    </body>
+</html>

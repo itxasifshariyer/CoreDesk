@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Customers - CoreDesk</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+  
+        <script src="Salesman.js" defer></script>
+    </head>
+    <body>
+        <div class="top-header">
+            <div class="brand">
+                <div class="brand-logo">💻</div>
+                <div class="brand-name">
+                    <strong>CoreDesk</strong>
+                    <span>Computer Shop</span>
+                </div>
+                <div class="header-panel-name">Salesman Panel</div>
+            </div>
+            <div class="header-user">
+                <div class="user-details">
+                    <strong>Salesman</strong>
+                    <small id="account-name"></small>
+                </div>
+                <div class="user-avatar avatar" >S</div>
+            </div>
+        </div>
+        <div class="page-layout">
+            <nav class="sidebar" label="Salesman menu">
+                <div id="salesman-menu">
+                    <a href="Sales-dashboard.html" class="side-link">Dashboard</a>
+                    <a href="products.html" class="side-link">View Products</a>
+                    <a href="create-sale.html" class="side-link">Create Sale</a>
+                    <a href="sales-history.html" class="side-link">Sales History</a>
+                    <a href="customers.html" class="side-link active" >Customers</a>
+                    <a href="profile.html" class="side-link">Profile</a>
+                </div>
+                <form class="sidebar-bottom logout" action="login.html" id="logout-form">
+                    <div class="buttons">
+                        <button type="submit" class="secondary">Log Out</button>
+                    </div>
+                </form>
+            </nav>
+            <div class="main">
+                <div class="page-heading">
+                    <h2>Customers</h2>
+                    <p>View customer details and purchase totals.</p>
+                </div>
+                <div class="two-columns">
+                    <div class="content-card" id="add-customer-panel">
+                        <h3>Add Customer</h3>
+                        <form id="add-customer" class="management-form">
+                            <label for="add-customer-name">Customer name</label>
+                            <input id="add-customer-name" name="name" type="text" maxlength="100" required>
+                            <label for="add-customer-email">Email</label>
+                            <input id="add-customer-email" name="email" type="email" maxlength="254" required>
+                            <label for="add-customer-phone">Phone</label>
+                            <input id="add-customer-phone" name="phone" type="tel" maxlength="25" placeholder="01712345678" required>
+                            <div class="buttons">
+                                <button type="submit">Add Customer</button>
+                            </div>
+                            <p class="feedback message" role="status"></p>
+                        </form>
+                    </div>
+                    <div class="content-card" id="update-customer-panel">
+                        <h3>Update Customer Info</h3>
+                        <form id="update-customer" class="management-form">
+                            <label for="update-customer-record">Select customer</label>
+                            <select id="update-customer-record" name="record" required>
+                                <option value="">Choose a customer</option>
+                            </select>
+                            <label for="update-customer-name">Customer name</label>
+                            <input id="update-customer-name" name="name" type="text" maxlength="100" required>
+                            <label for="update-customer-email">Email</label>
+                            <input id="update-customer-email" name="email" type="email" maxlength="254" required>
+                            <label for="update-customer-phone">Phone</label>
+                            <input id="update-customer-phone" name="phone" type="tel" maxlength="25" placeholder="01712345678" required>
+                            <div class="buttons">
+                                <button type="submit">Save Customer Info</button>
+                            </div>
+                            <p class="feedback message" role="status"></p>
+                        </form>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <form class="search-form" data-table="customers-table" role="search">
+                        <label for="search">Search customers</label>
+                        <div class="search-row">
+                            <input type="search" id="search" name="search"
+       placeholder="Enter customer name, ID, phone or email">
+                            <button type="submit">Search</button>
+                            <button type="reset" class="secondary">Clear</button>
+                        </div>
+                        <p class="search-status message" role="status"></p>
+                    </form>
+                    <div class="table-area">
+                        <table id="customers-table" class="data-table">
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Customer Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Total Purchases</th>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>Rahim Ahmed</td>
+                                <td>019</td>
+                                <td>rahim.ahmed@gmail.com</td>
+                                <td>1700 Tk</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Karim Hasan</td>
+                                <td>019</td>
+                                <td>karim.hasan@gmail.com</td>
+                                <td>2500 Tk</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Nusrat Jahan</td>
+                                <td>019</td>
+                                <td>nusrat.jahan@gmail.com</td>
+                                <td>2250 Tk</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Tanvir Islam</td>
+                                <td>019</td>
+                                <td>tanvir.islam@gmail.com</td>
+                                <td>1800 Tk</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Farhana Akter</td>
+                                <td>019</td>
+                                <td>farhana.akter@gmail.com</td>
+                                <td>5600 Tk</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Sakib Hossain</td>
+                                <td>019</td>
+                                <td>Sakib.Hossain@gmail.com</td>
+                                <td>2200 Tk</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="site-footer">
+            <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+            <span>Salesman Panel</span>
+        </div>
+    </body>
+</html>
