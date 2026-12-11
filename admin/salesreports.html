@@ -89,21 +89,15 @@
 
         <!-- Sales Table & Form -->
         <div class="content-panel">
-          <form class="sales-form" onsubmit="addSale(event)">
-            <input
-              type="text"
-              id="saleCustomer"
-              placeholder="Customer Name"
-              required
-            />
+          <form class="sales-form" onsubmit="addSale(event)" novalidate>
+            <input type="text" id="saleCustomer" placeholder="Customer Name" />
             <input
               type="text"
               id="saleProduct"
               placeholder="Product (e.g. RTX 4070)"
-              required
             />
 
-            <select id="saleCategory" required>
+            <select id="saleCategory">
               <option value="Graphics Card">Graphics Card</option>
               <option value="Processor">Processor</option>
               <option value="Memory">Memory</option>
@@ -117,7 +111,6 @@
               placeholder="Qty"
               min="1"
               value="1"
-              required
             />
             <input
               type="number"
@@ -125,16 +118,20 @@
               placeholder="Total (Tk)"
               min="1"
               step="0.01"
-              required
             />
 
-            <select id="saleStatus" required>
+            <select id="saleStatus">
               <option value="Paid">Paid</option>
               <option value="Pending">Pending</option>
               <option value="Refunded">Refunded</option>
             </select>
 
             <button type="submit" class="add-btn">+ Record Sale</button>
+            <p
+              id="salesFormMsg"
+              class="form-error-msg"
+              style="grid-column: 1 / -1"
+            ></p>
           </form>
 
           <div class="table-controls sales-controls">

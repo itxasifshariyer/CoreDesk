@@ -70,6 +70,7 @@
             id="shopSettingsForm"
             class="settings-section"
             onsubmit="saveShopSettings(event)"
+            novalidate
           >
             <h3 class="section-title">Shop Information</h3>
             <div class="settings-grid">
@@ -79,7 +80,6 @@
                   type="text"
                   id="shopName"
                   value="CoreDesk Computer Shop"
-                  required
                 />
               </div>
               <div class="input-group">
@@ -88,17 +88,11 @@
                   type="email"
                   id="shopEmail"
                   value="support@coredesk.com"
-                  required
                 />
               </div>
               <div class="input-group">
                 <label for="shopPhone">Contact Phone:</label>
-                <input
-                  type="text"
-                  id="shopPhone"
-                  value="+880 1700-000000"
-                  required
-                />
+                <input type="text" id="shopPhone" value="+880 1700-000000" />
               </div>
               <div class="input-group">
                 <label for="shopAddress">Shop Address:</label>
@@ -106,7 +100,6 @@
                   type="text"
                   id="shopAddress"
                   value="IDB Bhaban, Agargaon, Dhaka"
-                  required
                 />
               </div>
               <div class="input-group">
@@ -126,11 +119,11 @@
                   min="0"
                   max="100"
                   step="0.5"
-                  required
                 />
               </div>
             </div>
             <button type="submit" class="add-btn">Save Shop Info</button>
+            <p id="shopSettingsMsg" class="form-error-msg"></p>
           </form>
 
           <!-- Inventory & Preferences -->
@@ -138,6 +131,7 @@
             id="prefSettingsForm"
             class="settings-section"
             onsubmit="savePreferences(event)"
+            novalidate
           >
             <h3 class="section-title">Inventory & System Preferences</h3>
             <div class="settings-grid">
@@ -151,7 +145,6 @@
                   value="5"
                   min="1"
                   max="50"
-                  required
                 />
               </div>
               <div class="input-group">
@@ -164,7 +157,6 @@
                   value="12"
                   min="0"
                   max="60"
-                  required
                 />
               </div>
             </div>
@@ -180,6 +172,7 @@
               </label>
             </div>
             <button type="submit" class="add-btn">Save Preferences</button>
+            <p id="prefSettingsMsg" class="form-error-msg"></p>
           </form>
 
           <!-- Admin Password -->
@@ -187,6 +180,7 @@
             id="securitySettingsForm"
             class="settings-section"
             onsubmit="updateAdminPassword(event)"
+            novalidate
           >
             <h3 class="section-title">Admin Account Security</h3>
             <div class="settings-grid">
@@ -206,7 +200,6 @@
                   type="password"
                   id="currentPassword"
                   placeholder="Enter current password"
-                  required
                 />
               </div>
               <div class="input-group">
@@ -215,7 +208,6 @@
                   type="password"
                   id="newPassword"
                   placeholder="Enter new password"
-                  required
                 />
               </div>
               <div class="input-group">
@@ -224,11 +216,11 @@
                   type="password"
                   id="confirmPassword"
                   placeholder="Confirm new password"
-                  required
                 />
               </div>
             </div>
             <button type="submit" class="add-btn">Update Password</button>
+            <p id="securitySettingsMsg" class="form-error-msg"></p>
           </form>
 
           <!-- Data Reset -->

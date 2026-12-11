@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="../login.css" />
   </head>
   <body class="admin-layout">
-    <!-- Top Header -->
     <div class="top-header">
       <div class="header-left">
         <a href="admin.dashboard.html" class="brand-box">
@@ -21,7 +20,6 @@
         <span class="panel-title">Admin Dashboard Panel</span>
       </div>
 
-      <!-- User Profile -->
       <div class="user-profile-trigger" onclick="goToAdminProfile()">
         <div class="user-info">
           <span class="user-role">Admin</span>
@@ -32,9 +30,7 @@
       </div>
     </div>
 
-    <!-- Main Layout -->
     <div class="app-body">
-      <!-- Left Menu -->
       <div class="sidebar">
         <div class="sidebar-nav">
           <a href="admin.dashboard.html" class="nav-item">Dashboard</a>
@@ -54,7 +50,6 @@
         </div>
       </div>
 
-      <!-- Main Content -->
       <div class="main-content">
         <div class="page-header">
           <h2>Manage Employees</h2>
@@ -63,17 +58,11 @@
           </p>
         </div>
 
-        <!-- Employee Form & Table -->
         <div class="content-panel">
-          <form class="emp-form" onsubmit="addEmployee(event)">
-            <input
-              type="text"
-              id="empName"
-              placeholder="Employee Full Name"
-              required
-            />
+          <form class="emp-form" onsubmit="addEmployee(event)" novalidate>
+            <input type="text" id="empName" placeholder="Employee Full Name" />
 
-            <select id="empPosition" required>
+            <select id="empPosition">
               <option value="Senior Technician">Senior Technician</option>
               <option value="Junior Technician">Junior Technician</option>
               <option value="Sales Manager">Sales Manager</option>
@@ -81,13 +70,18 @@
               <option value="Inventory Specialist">Inventory Specialist</option>
             </select>
 
-            <select id="empStatus" required>
+            <select id="empStatus">
               <option value="Active">Active</option>
               <option value="On Leave">On Leave</option>
               <option value="Inactive">Inactive</option>
             </select>
 
             <button type="submit" class="add-btn">+ Add Employee</button>
+            <p
+              id="empFormMsg"
+              class="form-error-msg"
+              style="grid-column: 1 / -1"
+            ></p>
           </form>
 
           <div class="table-controls">
@@ -123,7 +117,6 @@
       </div>
     </div>
 
-    <!-- Footer -->
     <div class="app-footer">
       <span>© 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
       <span>Admin Dashboard Panel</span>

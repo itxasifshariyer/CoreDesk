@@ -81,6 +81,7 @@
             id="adminProfileForm"
             class="settings-section"
             onsubmit="saveAdminProfile(event)"
+            novalidate
           >
             <h3 class="section-title">Personal & Account Information</h3>
 
@@ -98,12 +99,7 @@
 
               <div class="input-group">
                 <label for="profFullName">Full Name:</label>
-                <input
-                  type="text"
-                  id="profFullName"
-                  value="Asif Shariyer"
-                  required
-                />
+                <input type="text" id="profFullName" value="Asif Shariyer" />
               </div>
 
               <div class="input-group">
@@ -123,18 +119,12 @@
                   type="email"
                   id="profEmail"
                   value="asif.admin@coredesk.com"
-                  required
                 />
               </div>
 
               <div class="input-group">
                 <label for="profPhone">Phone Number:</label>
-                <input
-                  type="text"
-                  id="profPhone"
-                  value="01711-000101"
-                  required
-                />
+                <input type="text" id="profPhone" value="01711-000101" />
               </div>
 
               <div class="input-group">
@@ -179,6 +169,7 @@
               <button type="submit" class="add-btn">Save Profile</button>
               <a href="settings.html" class="print-btn">Change Password</a>
             </div>
+            <p id="profileFormMsg" class="form-error-msg"></p>
           </form>
 
           <div class="action-footer">

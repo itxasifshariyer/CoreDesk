@@ -92,34 +92,33 @@
 
         <!-- Customer Table & Form -->
         <div class="content-panel">
-          <form class="customer-form" onsubmit="addCustomer(event)">
-            <input type="text" id="custName" placeholder="Full Name" required />
-            <input
-              type="email"
-              id="custEmail"
-              placeholder="Email Address"
-              required
-            />
+          <form class="customer-form" onsubmit="addCustomer(event)" novalidate>
+            <input type="text" id="custName" placeholder="Full Name" />
+            <input type="email" id="custEmail" placeholder="Email Address" />
             <input
               type="text"
               id="custPhone"
               placeholder="Phone (e.g. 017...)"
-              required
             />
 
-            <select id="custTier" required>
+            <select id="custTier">
               <option value="Regular">Regular</option>
               <option value="VIP">VIP</option>
               <option value="Corporate">Corporate</option>
             </select>
 
-            <select id="custStatus" required>
+            <select id="custStatus">
               <option value="Active">Active</option>
               <option value="Inactive">Inactive</option>
               <option value="Blocked">Blocked</option>
             </select>
 
             <button type="submit" class="add-btn">+ Add Customer</button>
+            <p
+              id="custFormMsg"
+              class="form-error-msg"
+              style="grid-column: 1 / -1"
+            ></p>
           </form>
 
           <div class="table-controls sales-controls">

@@ -5,7 +5,7 @@
   font-family: Arial, sans-serif;
 }
 
-/* Full-screen purple gradient background (Login Page Default) */
+/* Full-screen purple gradient background for our login page */
 body {
   min-height: 100vh;
   height: auto;
@@ -110,7 +110,7 @@ body {
   background-color: #7722c2;
 }
 
-/*  ADMIN PORTAL LAYOUT (HEADER, SIDEBAR, FOOTER)  */
+/*  ADMIN PORTAL  */
 
 body.admin-layout {
   display: flex;
@@ -128,7 +128,6 @@ body.admin-layout {
   color: #ffffff;
 }
 
-/* Top Header Bar */
 .top-header {
   height: 68px;
   background-color: #1c1336;
@@ -198,7 +197,7 @@ body.admin-layout {
   font-weight: 500;
 }
 
-/* Top-Right User Profile Trigger */
+/* User Profile */
 .user-profile-trigger {
   display: flex;
   align-items: center;
@@ -806,7 +805,7 @@ body.admin-layout {
   }
 }
 
-/* ================= PRODUCT REPORTS STYLES ================= */
+/* product reports */
 
 .product-stats {
   grid-template-columns: repeat(4, 1fr);
@@ -867,7 +866,7 @@ body.admin-layout {
   }
 }
 
-/* ================= SETTINGS PAGE STYLES ================= */
+/* settings */
 
 .settings-card {
   width: 95%;
@@ -929,7 +928,7 @@ body.admin-layout {
   margin-bottom: 12px;
 }
 
-/* ================= MANAGE CUSTOMERS STYLES ================= */
+/*  manage customers  */
 
 .customer-form {
   display: grid;
@@ -957,7 +956,7 @@ body.admin-layout {
   padding: 10px 14px;
 }
 
-/* ================= ADMIN USER PROFILE STYLES ================= */
+/* admin user profile styles  */
 
 .profile-banner {
   display: flex;
@@ -1018,4 +1017,35 @@ body.admin-layout {
 .profile-btn-row .print-btn {
   text-decoration: none;
   padding: 10px 16px;
+}
+
+/*  inline form validation messages  */
+
+.form-error-msg {
+  display: none;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: rgba(224, 108, 117, 0.16);
+  border: 1px solid rgba(224, 108, 117, 0.45);
+  color: #ff7675;
+  font-size: 12.5px;
+  font-weight: bold;
+}
+
+.form-success-msg {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: rgba(76, 209, 55, 0.16);
+  border: 1px solid rgba(76, 209, 55, 0.45);
+  color: #4cd137;
+  font-size: 12.5px;
+  font-weight: bold;
+}
+
+.input-error {
+  border: 1.5px solid #ff7675 !important;
+  background-color: #fff5f5 !important;
 }
