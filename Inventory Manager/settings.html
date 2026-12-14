@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inventory Manager Settings - CoreDesk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo">💻</div>
+        <div class="brand-name">
+          <strong>CoreDesk</strong>
+          <span>Computer Shop</span>
+        </div>
+        <p class="header-panel-name">Inventory Manager Panel</p>
+      </div>
+      <div class="header-user">
+        <div class="user-details">
+          <strong>Inventory Manager</strong>
+          <small>Anik Ahmed (INV101)</small>
+        </div>
+        <a
+          href="profile.html"
+          class="user-avatar"
+          title="View Profile"
+          aria-label="View Inventory Manager Profile"
+          ><img src="pics/user-face.png" alt="Profile"
+        /></a>
+        <a href="profile.html" class="profile-arrow" title="View Profile">▾</a>
+      </div>
+    </header>
+    <div class="page-layout">
+      <aside class="sidebar">
+        <a class="side-link" href="dashboard.html">Dashboard</a>
+        <a class="side-link" href="add-product.html">Add Product</a>
+        <a class="side-link" href="manage-products.html">Manage Products</a>
+        <a class="side-link" href="stock.html">Stock</a>
+        <a class="side-link" href="suppliers.html">Suppliers</a>
+        <a class="side-link" href="low-stock.html">Low Stock</a>
+        <a class="side-link active" href="settings.html" aria-current="page"
+          >Settings</a
+        >
+        <div class="sidebar-bottom">
+          <a class="logout-link" href="login.html">⇥ &nbsp; Log Out</a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="page-heading">
+          <h2>Inventory Manager Settings</h2>
+          <p>Manage profile information and account security.</p>
+        </div>
+        <div class="box">
+          <h3>Profile Information</h3>
+          <form action="#" onsubmit="return profileValidation();" novalidate>
+            <label>Inventory Manager ID:</label>
+            <input type="text" value="INV101" readonly />
+            <div class="two-columns">
+              <div>
+                <label>Full Name:</label
+                ><input type="text" id="fullName" value="Anik Ahmed" required />
+              </div>
+              <div>
+                <label>Email Address:</label
+                ><input
+                  type="email"
+                  id="email"
+                  value="inventory@coredesk.com"
+                  required
+                />
+              </div>
+            </div>
+            <p id="profileMessage" class="message"></p>
+            <div class="buttons">
+              <button type="submit">Save Profile</button>
+            </div>
+          </form>
+        </div>
+        <div class="box">
+          <h3>Account Security</h3>
+          <form action="#" onsubmit="return passwordValidation();" novalidate>
+            <label>Current Password:</label>
+            <input type="password" id="currentPassword" required />
+            <div class="two-columns">
+              <div>
+                <label>New Password:</label
+                ><input type="password" id="newPassword" required />
+              </div>
+              <div>
+                <label>Confirm New Password:</label
+                ><input type="password" id="confirmPassword" required />
+              </div>
+            </div>
+            <p id="passwordMessage" class="message"></p>
+            <div class="buttons">
+              <button type="submit">Update Password</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <span>&copy; 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Inventory Manager Panel</span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

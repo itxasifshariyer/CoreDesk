@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inventory Manager Dashboard - CoreDesk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo">💻</div>
+        <div class="brand-name">
+          <strong>CoreDesk</strong>
+          <span>Computer Shop</span>
+        </div>
+        <p class="header-panel-name">Inventory Manager Panel</p>
+      </div>
+      <div class="header-user">
+        <div class="user-details">
+          <strong>Inventory Manager</strong>
+          <small>Anik Ahmed (INV101)</small>
+        </div>
+        <a
+          href="profile.html"
+          class="user-avatar"
+          title="View Profile"
+          aria-label="View Inventory Manager Profile"
+          ><img src="pics/user-face.png" alt="Profile"
+        /></a>
+        <a href="profile.html" class="profile-arrow" title="View Profile">▾</a>
+      </div>
+    </header>
+    <div class="page-layout">
+      <aside class="sidebar">
+        <a class="side-link active" href="dashboard.html" aria-current="page"
+          >Dashboard</a
+        >
+        <a class="side-link" href="add-product.html">Add Product</a>
+        <a class="side-link" href="manage-products.html">Manage Products</a>
+        <a class="side-link" href="stock.html">Stock</a>
+        <a class="side-link" href="suppliers.html">Suppliers</a>
+        <a class="side-link" href="low-stock.html">Low Stock</a>
+        <a class="side-link" href="settings.html">Settings</a>
+        <div class="sidebar-bottom">
+          <a class="logout-link" href="login.html">⇥ &nbsp; Log Out</a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="page-heading">
+          <h2>Dashboard</h2>
+          <p>Welcome back, Anik Ahmed! Here is your inventory overview.</p>
+        </div>
+        <h3>Inventory Overview</h3>
+        <table class="summary">
+          <tr>
+            <td><strong>Total Products</strong><span>7 Items</span></td>
+            <td><strong>Total Stock</strong><span>64 Units</span></td>
+            <td>
+              <strong>Low / Out of Stock</strong
+              ><span class="low">3 Alerts</span>
+            </td>
+            <td><strong>Suppliers</strong><span>2 Suppliers</span></td>
+          </tr>
+        </table>
+        <div class="content-card">
+          <div class="card-title-row">
+            <h3>Low Stock Alert Preview</h3>
+            <a class="outline-link" href="low-stock.html">View All →</a>
+          </div>
+          <div class="table-area">
+            <table class="data-table">
+              <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Stock</th>
+              </tr>
+              <tr>
+                <td>PRD101</td>
+                <td>NVIDIA RTX 4070 12GB</td>
+                <td>Graphics Card</td>
+                <td class="low">3 Units (Low)</td>
+              </tr>
+              <tr>
+                <td>PRD103</td>
+                <td>Vengeance DDR5 32GB</td>
+                <td>RAM</td>
+                <td class="low">3 Units (Low)</td>
+              </tr>
+              <tr>
+                <td>PRD106</td>
+                <td>RM850e 850W 80+ Gold</td>
+                <td>Power Supply</td>
+                <td class="low">0 Units (Out)</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <span>&copy; 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Inventory Manager Panel</span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

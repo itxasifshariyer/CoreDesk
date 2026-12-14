@@ -1,0 +1,244 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stock Management - CoreDesk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo">💻</div>
+        <div class="brand-name">
+          <strong>CoreDesk</strong>
+          <span>Computer Shop</span>
+        </div>
+        <p class="header-panel-name">Inventory Manager Panel</p>
+      </div>
+      <div class="header-user">
+        <div class="user-details">
+          <strong>Inventory Manager</strong>
+          <small>Anik Ahmed (INV101)</small>
+        </div>
+        <a
+          href="profile.html"
+          class="user-avatar"
+          title="View Profile"
+          aria-label="View Inventory Manager Profile"
+          ><img src="pics/user-face.png" alt="Profile"
+        /></a>
+        <a href="profile.html" class="profile-arrow" title="View Profile">▾</a>
+      </div>
+    </header>
+    <div class="page-layout">
+      <aside class="sidebar">
+        <a class="side-link" href="dashboard.html">Dashboard</a>
+        <a class="side-link" href="add-product.html">Add Product</a>
+        <a class="side-link" href="manage-products.html">Manage Products</a>
+        <a class="side-link active" href="stock.html" aria-current="page"
+          >Stock</a
+        >
+        <a class="side-link" href="suppliers.html">Suppliers</a>
+        <a class="side-link" href="low-stock.html">Low Stock</a>
+        <a class="side-link" href="settings.html">Settings</a>
+        <div class="sidebar-bottom">
+          <a class="logout-link" href="login.html">⇥ &nbsp; Log Out</a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="page-heading">
+          <h2>Stock Management</h2>
+          <p>Check and update product quantity and price.</p>
+        </div>
+        <div class="content-card">
+          <div class="table-area">
+            <table class="data-table" id="stockTable">
+              <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Stock Quantity</th>
+                <th>Price (Tk)</th>
+                <th>Action</th>
+              </tr>
+              <tr>
+                <td>PRD107</td>
+                <td>NVIDIA RTX 3060 12GB</td>
+                <td>
+                  <input type="number" value="12" min="0" class="stock-input" />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    value="56000"
+                    min="1"
+                    class="stock-input"
+                  />
+                </td>
+                <td>
+                  <button
+                    class="small"
+                    type="button"
+                    onclick="updateStock(this)"
+                  >
+                    Update
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD101</td>
+                <td>NVIDIA RTX 4070 12GB</td>
+                <td>
+                  <input type="number" value="3" min="0" class="stock-input" />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    value="72000"
+                    min="1"
+                    class="stock-input"
+                  />
+                </td>
+                <td>
+                  <button
+                    class="small"
+                    type="button"
+                    onclick="updateStock(this)"
+                  >
+                    Update
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD102</td>
+                <td>Ryzen 7 7800X3D</td>
+                <td>
+                  <input type="number" value="16" min="0" class="stock-input" />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    value="46500"
+                    min="1"
+                    class="stock-input"
+                  />
+                </td>
+                <td>
+                  <button
+                    class="small"
+                    type="button"
+                    onclick="updateStock(this)"
+                  >
+                    Update
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD103</td>
+                <td>Vengeance DDR5 32GB</td>
+                <td>
+                  <input type="number" value="3" min="0" class="stock-input" />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    value="14000"
+                    min="1"
+                    class="stock-input"
+                  />
+                </td>
+                <td>
+                  <button
+                    class="small"
+                    type="button"
+                    onclick="updateStock(this)"
+                  >
+                    Update
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD104</td>
+                <td>990 Pro 2TB NVMe SSD</td>
+                <td>
+                  <input type="number" value="21" min="0" class="stock-input" />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    value="21000"
+                    min="1"
+                    class="stock-input"
+                  />
+                </td>
+                <td>
+                  <button
+                    class="small"
+                    type="button"
+                    onclick="updateStock(this)"
+                  >
+                    Update
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD105</td>
+                <td>MAG B650 Tomahawk WiFi</td>
+                <td>
+                  <input type="number" value="9" min="0" class="stock-input" />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    value="28500"
+                    min="1"
+                    class="stock-input"
+                  />
+                </td>
+                <td>
+                  <button
+                    class="small"
+                    type="button"
+                    onclick="updateStock(this)"
+                  >
+                    Update
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>PRD106</td>
+                <td>RM850e 850W 80+ Gold</td>
+                <td>
+                  <input type="number" value="0" min="0" class="stock-input" />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    value="15500"
+                    min="1"
+                    class="stock-input"
+                  />
+                </td>
+                <td>
+                  <button
+                    class="small"
+                    type="button"
+                    onclick="updateStock(this)"
+                  >
+                    Update
+                  </button>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <p id="stockMessage" class="message"></p>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <span>&copy; 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Inventory Manager Panel</span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

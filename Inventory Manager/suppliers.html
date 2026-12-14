@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Supplier Management - CoreDesk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo">💻</div>
+        <div class="brand-name">
+          <strong>CoreDesk</strong>
+          <span>Computer Shop</span>
+        </div>
+        <p class="header-panel-name">Inventory Manager Panel</p>
+      </div>
+      <div class="header-user">
+        <div class="user-details">
+          <strong>Inventory Manager</strong>
+          <small>Anik Ahmed (INV101)</small>
+        </div>
+        <a
+          href="profile.html"
+          class="user-avatar"
+          title="View Profile"
+          aria-label="View Inventory Manager Profile"
+          ><img src="pics/user-face.png" alt="Profile"
+        /></a>
+        <a href="profile.html" class="profile-arrow" title="View Profile">▾</a>
+      </div>
+    </header>
+    <div class="page-layout">
+      <aside class="sidebar">
+        <a class="side-link" href="dashboard.html">Dashboard</a>
+        <a class="side-link" href="add-product.html">Add Product</a>
+        <a class="side-link" href="manage-products.html">Manage Products</a>
+        <a class="side-link" href="stock.html">Stock</a>
+        <a class="side-link active" href="suppliers.html" aria-current="page"
+          >Suppliers</a
+        >
+        <a class="side-link" href="low-stock.html">Low Stock</a>
+        <a class="side-link" href="settings.html">Settings</a>
+        <div class="sidebar-bottom">
+          <a class="logout-link" href="login.html">⇥ &nbsp; Log Out</a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="page-heading">
+          <h2>Supplier Management</h2>
+          <p>Manage supplier contact information.</p>
+        </div>
+        <div class="box">
+          <h3>Add New Supplier</h3>
+          <form action="#" onsubmit="return supplierValidation();" novalidate>
+            <div class="two-columns">
+              <div>
+                <label>Supplier Name:</label
+                ><input type="text" id="name" required />
+              </div>
+              <div>
+                <label>Contact Person:</label
+                ><input type="text" id="person" required />
+              </div>
+            </div>
+            <div class="two-columns">
+              <div>
+                <label>Phone:</label
+                ><input
+                  type="text"
+                  id="phone"
+                  placeholder="017XXXXXXXX"
+                  required
+                />
+              </div>
+              <div>
+                <label>Email:</label
+                ><input
+                  type="email"
+                  id="email"
+                  placeholder="example@gmail.com"
+                  required
+                />
+              </div>
+            </div>
+            <label>Address:</label>
+            <input type="text" id="address" required />
+            <p id="supplierMessage" class="message"></p>
+            <div class="buttons">
+              <button type="submit">Add Supplier</button>
+              <button class="secondary" type="reset">Reset</button>
+            </div>
+          </form>
+        </div>
+        <div class="content-card">
+          <h3>Supplier List</h3>
+          <div class="table-area">
+            <table class="data-table" id="supplierTable">
+              <tr>
+                <th>ID</th>
+                <th>Supplier Name</th>
+                <th>Contact Person</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Action</th>
+              </tr>
+              <tr>
+                <td>SUP101</td>
+                <td>Tech Source Ltd.</td>
+                <td>Rahim Uddin</td>
+                <td>01700000001</td>
+                <td>info@techsource.com</td>
+                <td>
+                  <button
+                    class="danger small"
+                    type="button"
+                    onclick="deleteSupplier(this)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>SUP102</td>
+                <td>Digital Parts BD</td>
+                <td>Karim Hasan</td>
+                <td>01800000002</td>
+                <td>sales@digitalparts.com</td>
+                <td>
+                  <button
+                    class="danger small"
+                    type="button"
+                    onclick="deleteSupplier(this)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <span>&copy; 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
+      <span>Inventory Manager Panel</span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
