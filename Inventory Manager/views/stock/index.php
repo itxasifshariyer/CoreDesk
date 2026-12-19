@@ -1,43 +1,3 @@
-<?php
-require_once "common.php";
-require_login();
-
-$products = load_data("products");
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $product_id = $_POST["product_id"] ?? "";
-    $quantity = trim($_POST["quantity"] ?? "");
-    $price = trim($_POST["price"] ?? "");
-    $found = false;
-
-    if ($quantity === "" || !ctype_digit($quantity)) {
-        set_message("Enter a valid stock quantity.", "error");
-        redirect_to("stock.php");
-    }
-
-    if ($price === "" || !is_numeric($price) || (float)$price <= 0) {
-        set_message("Price must be greater than 0.", "error");
-        redirect_to("stock.php");
-    }
-
-    foreach ($products as $index => $product) {
-        if ($product["id"] === $product_id) {
-            $products[$index]["quantity"] = (int)$quantity;
-            $products[$index]["price"] = (float)$price;
-            $found = true;
-            break;
-        }
-    }
-
-    if ($found && save_data("products", $products)) {
-        set_message("Stock and price updated successfully.");
-    } else {
-        set_message("Product not found or could not be updated.", "error");
-    }
-    redirect_to("stock.php");
-}
-?>
-<?php page_header("stock", "Stock Management"); ?>
 <div class="page-heading">
     <h2>Stock Management</h2>
     <p>Check and update product quantity and price.</p>
@@ -58,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <td><?php echo e($product["id"]); ?></td>
                     <td><?php echo e($product["name"]); ?></td>
                     <td>
-                        <form method="post" action="stock.php" id="stock-<?php echo e($product["id"]); ?>">
+                        <form method="post" action="<?php echo e(url('stock')); ?>" id="stock-<?php echo e($product["id"]); ?>">
                             <input type="number" name="quantity" value="<?php echo (int)$product["quantity"]; ?>" min="0" step="1" class="stock-input" required>
                             <input type="hidden" name="product_id" value="<?php echo e($product["id"]); ?>">
                         </form>
@@ -70,4 +30,3 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </table>
     </div>
 </div>
-<?php page_footer(); ?>

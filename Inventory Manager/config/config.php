@@ -1,5 +1,9 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+define("BASE_PATH", dirname(__DIR__));
 
 /*
     Temporary session storage:
@@ -133,8 +137,13 @@ function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
 }
 
-function redirect_to($page) {
-    header("Location: " . $page);
+function url($page, $params = []) {
+    $query = array_merge(["page" => $page], $params);
+    return "index.php?" . http_build_query($query);
+}
+
+function redirect_to($page, $params = []) {
+    header("Location: " . url($page, $params));
     exit;
 }
 
@@ -169,7 +178,7 @@ function get_current_user_data() {
 
 function require_login() {
     if (!get_current_user_data()) {
-        redirect_to("login.php");
+        redirect_to("login");
     }
 }
 
@@ -196,68 +205,16 @@ function product_status($quantity, $limit) {
     return "In Stock";
 }
 
-function page_header($active_page, $page_title) {
-    $user = get_current_user_data();
-    $name = $user ? $user["name"] : "Inventory Manager";
-    $user_id = $user ? $user["id"] : "INV101";
-    ?>
-    <!doctype html>
-    <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title><?php echo e($page_title); ?> - CoreDesk</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-    <header class="top-header">
-        <div class="brand">
-            <div class="brand-logo">💻</div>
-            <div class="brand-name">
-                <strong>CoreDesk</strong>
-                <span>Computer Shop</span>
-            </div>
-            <p class="header-panel-name">Inventory Manager Panel</p>
-        </div>
-        <div class="header-user">
-            <div class="user-details">
-                <strong>Inventory Manager</strong>
-                <small><?php echo e($name); ?> (<?php echo e($user_id); ?>)</small>
-            </div>
-            <a href="profile.php" class="user-avatar" title="View Profile">
-                <img src="pics/user-face.png" alt="Profile">
-            </a>
-            <a href="profile.php" class="profile-arrow" title="View Profile">▾</a>
-        </div>
-    </header>
-    <div class="page-layout">
-        <aside class="sidebar">
-            <a class="side-link <?php echo $active_page === "dashboard" ? "active" : ""; ?>" href="dashboard.php">Dashboard</a>
-            <a class="side-link <?php echo $active_page === "add-product" ? "active" : ""; ?>" href="add-product.php">Add Product</a>
-            <a class="side-link <?php echo $active_page === "manage-products" ? "active" : ""; ?>" href="manage-products.php">Manage Products</a>
-            <a class="side-link <?php echo $active_page === "stock" ? "active" : ""; ?>" href="stock.php">Stock</a>
-            <a class="side-link <?php echo $active_page === "suppliers" ? "active" : ""; ?>" href="suppliers.php">Suppliers</a>
-            <a class="side-link <?php echo $active_page === "low-stock" ? "active" : ""; ?>" href="low-stock.php">Low Stock</a>
-            <a class="side-link <?php echo $active_page === "settings" ? "active" : ""; ?>" href="settings.php">Settings</a>
-            <div class="sidebar-bottom">
-                <a class="logout-link" href="logout.php">⇥ &nbsp; Log Out</a>
-            </div>
-        </aside>
-        <main class="main">
-            <?php show_message(); ?>
-    <?php
-}
+function render_view($view_path, $data = [], $active_page = "", $page_title = "CoreDesk", $use_layout = true) {
+    extract($data, EXTR_SKIP);
 
-function page_footer() {
-    ?>
-        </main>
-    </div>
-    <footer class="site-footer">
-        <span>&copy; 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
-        <span>Inventory Manager Panel</span>
-    </footer>
-    </body>
-    </html>
-    <?php
+    if ($use_layout) {
+        require BASE_PATH . "/views/layout/header.php";
+    }
+
+    require BASE_PATH . "/views/" . $view_path . ".php";
+
+    if ($use_layout) {
+        require BASE_PATH . "/views/layout/footer.php";
+    }
 }
-?>

@@ -1,60 +1,3 @@
-<?php
-require_once "common.php";
-require_login();
-
-$suppliers = load_data("suppliers");
-$errors = [];
-
-if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["add_supplier"])) {
-    $name = trim($_POST["name"] ?? "");
-    $person = trim($_POST["person"] ?? "");
-    $phone = trim($_POST["phone"] ?? "");
-    $email = trim($_POST["email"] ?? "");
-    $address = trim($_POST["address"] ?? "");
-
-    if ($name === "" || $person === "" || $phone === "" || $email === "" || $address === "") {
-        $errors[] = "Please fill in all supplier fields.";
-    }
-    if ($email !== "" && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "Enter a valid email address.";
-    }
-    if ($phone !== "" && !preg_match('/^01[0-9]{9}$/', $phone)) {
-        $errors[] = "Enter a valid 11-digit Bangladesh phone number.";
-    }
-
-    if (count($errors) === 0) {
-        $suppliers[] = [
-            "id" => next_id($suppliers, "SUP"),
-            "name" => $name,
-            "person" => $person,
-            "phone" => $phone,
-            "email" => $email,
-            "address" => $address
-        ];
-
-        if (save_data("suppliers", $suppliers)) {
-            set_message("Supplier added successfully.");
-            redirect_to("suppliers.php");
-        } else {
-            $errors[] = "Could not save supplier.";
-        }
-    }
-}
-
-if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_id"])) {
-    $delete_id = $_POST["delete_id"];
-    $new_suppliers = [];
-    foreach ($suppliers as $supplier) {
-        if ($supplier["id"] !== $delete_id) {
-            $new_suppliers[] = $supplier;
-        }
-    }
-    save_data("suppliers", $new_suppliers);
-    set_message("Supplier deleted successfully.");
-    redirect_to("suppliers.php");
-}
-?>
-<?php page_header("suppliers", "Supplier Management"); ?>
 <div class="page-heading">
     <h2>Supplier Management</h2>
     <p>Manage supplier contact information.</p>
@@ -66,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_id"])) {
         <p class="error"><?php echo e($error); ?></p>
     <?php endforeach; ?>
 
-    <form method="post" action="suppliers.php">
+    <form method="post" action="<?php echo e(url('suppliers')); ?>">
         <div class="two-columns">
             <div>
                 <label>Supplier Name:</label>
@@ -116,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_id"])) {
                     <td><?php echo e($supplier["phone"]); ?></td>
                     <td><?php echo e($supplier["email"]); ?></td>
                     <td>
-                        <form method="post" action="suppliers.php" onsubmit="return confirm('Delete this supplier?');">
+                        <form method="post" action="<?php echo e(url('suppliers')); ?>" onsubmit="return confirmDelete('Delete this supplier?');">
                             <input type="hidden" name="delete_id" value="<?php echo e($supplier["id"]); ?>">
                             <button type="submit" class="danger small">Delete</button>
                         </form>
@@ -129,4 +72,3 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_id"])) {
         </table>
     </div>
 </div>
-<?php page_footer(); ?>

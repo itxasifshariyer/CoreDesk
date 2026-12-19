@@ -491,3 +491,7 @@ button.small {
     margin-bottom: 7px;
   }
 }
+
+.site-footer strong {
+  color: #f3eaff;
+}

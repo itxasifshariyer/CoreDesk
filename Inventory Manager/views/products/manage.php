@@ -1,52 +1,3 @@
-<?php
-require_once "common.php";
-require_login();
-
-$products = load_data("products");
-$settings = load_data("settings");
-$limit = (int)($settings["low_stock_limit"] ?? 5);
-
-$search = trim($_GET["search"] ?? "");
-$category_filter = trim($_GET["category"] ?? "");
-$categories = ["Graphics Card", "Processor", "RAM", "Storage", "Motherboard", "Power Supply", "Accessories"];
-
-$total_stock = 0;
-$low_count = 0;
-foreach ($products as $product) {
-    $total_stock += (int)$product["quantity"];
-    if ((int)$product["quantity"] <= $limit) {
-        $low_count++;
-    }
-}
-
-if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_id"])) {
-    $delete_id = $_POST["delete_id"];
-    $new_products = [];
-    foreach ($products as $product) {
-        if ($product["id"] !== $delete_id) {
-            $new_products[] = $product;
-        }
-    }
-    save_data("products", $new_products);
-    set_message("Product deleted successfully.");
-    redirect_to("manage-products.php");
-}
-
-$filtered_products = [];
-foreach ($products as $product) {
-    $matches_search = $search === "" ||
-        stripos($product["id"], $search) !== false ||
-        stripos($product["name"], $search) !== false ||
-        stripos($product["brand"], $search) !== false;
-
-    $matches_category = $category_filter === "" || $product["category"] === $category_filter;
-
-    if ($matches_search && $matches_category) {
-        $filtered_products[] = $product;
-    }
-}
-?>
-<?php page_header("manage-products", "Manage Products"); ?>
 <div class="page-heading">
     <h2>Manage Products</h2>
     <p>View, search, edit, and remove inventory products.</p>
@@ -54,19 +5,20 @@ foreach ($products as $product) {
 
 <table class="summary">
     <tr>
-        <td><strong>Products</strong><span><?php echo count($products); ?> Items</span></td>
-        <td><strong>Total Stock</strong><span><?php echo $total_stock; ?> Units</span></td>
-        <td><strong>Low Stock</strong><span class="low"><?php echo $low_count; ?> Alerts</span></td>
+        <td><strong>Products</strong><span><?php echo (int)$total_products; ?> Items</span></td>
+        <td><strong>Total Stock</strong><span><?php echo (int)$total_stock; ?> Units</span></td>
+        <td><strong>Low Stock</strong><span class="low"><?php echo (int)$low_count; ?> Alerts</span></td>
     </tr>
 </table>
 
 <div class="content-card">
     <div class="card-title-row">
         <h3>Product List</h3>
-        <a href="add-product.php" class="outline-link">+ Add New Product</a>
+        <a href="<?php echo e(url('add-product')); ?>" class="outline-link">+ Add New Product</a>
     </div>
 
-    <form method="get" action="manage-products.php" class="search-row">
+    <form method="get" action="index.php" class="search-row">
+        <input type="hidden" name="page" value="manage-products">
         <input type="text" name="search" placeholder="Search by ID, product name or brand..." value="<?php echo e($search); ?>">
         <select name="category">
             <option value="">All Categories</option>
@@ -77,7 +29,7 @@ foreach ($products as $product) {
             <?php endforeach; ?>
         </select>
         <button type="submit">Search</button>
-        <a href="manage-products.php" class="outline-link">Reset</a>
+        <a href="<?php echo e(url('manage-products')); ?>" class="outline-link">Reset</a>
     </form>
 
     <div class="table-area">
@@ -104,8 +56,8 @@ foreach ($products as $product) {
                         <td><?php echo (int)$product["quantity"]; ?></td>
                         <td class="<?php echo $status === "In Stock" ? "good" : "low"; ?>"><?php echo e($status); ?></td>
                         <td>
-                            <a class="outline-link" href="edit-product.php?id=<?php echo urlencode($product["id"]); ?>">Edit</a>
-                            <form method="post" action="manage-products.php" style="display:inline;" onsubmit="return confirm('Delete this product?');">
+                            <a class="outline-link" href="<?php echo e(url('edit-product', ['id' => $product['id']])); ?>">Edit</a>
+                            <form method="post" action="<?php echo e(url('manage-products')); ?>" style="display:inline;" onsubmit="return confirmDelete('Delete this product?');">
                                 <input type="hidden" name="delete_id" value="<?php echo e($product["id"]); ?>">
                                 <button type="submit" class="danger small">Delete</button>
                             </form>
@@ -118,4 +70,3 @@ foreach ($products as $product) {
         </table>
     </div>
 </div>
-<?php page_footer(); ?>
