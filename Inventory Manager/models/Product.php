@@ -1,135 +1,216 @@
 <?php
 class Product {
-    private static $categories = [
-        "Graphics Card",
-        "Processor",
-        "RAM",
-        "Storage",
-        "Motherboard",
-        "Power Supply",
-        "Accessories"
-    ];
-
     public static function getCategories() {
-        return self::$categories;
+        $stmt = db()->query("SELECT name FROM categories ORDER BY name ASC");
+        $rows = $stmt->fetchAll();
+        return array_column($rows, "name");
+    }
+
+    public static function getCategoryIdByName($name) {
+        $stmt = db()->prepare("SELECT id FROM categories WHERE name = :name LIMIT 1");
+        $stmt->execute([":name" => $name]);
+        $row = $stmt->fetch();
+        return $row ? (int)$row["id"] : null;
+    }
+
+    public static function getSupplierIdByName($name) {
+        $stmt = db()->prepare("SELECT id FROM suppliers WHERE name = :name LIMIT 1");
+        $stmt->execute([":name" => $name]);
+        $row = $stmt->fetch();
+        return $row ? (int)$row["id"] : null;
     }
 
     public static function getAll() {
-        return load_data("products");
+        $sql = "SELECT
+                    p.id,
+                    p.name,
+                    COALESCE(p.brand, '') AS brand,
+                    COALESCE(c.name, 'Uncategorized') AS category,
+                    COALESCE(s.name, '') AS supplier,
+                    p.price,
+                    p.stock AS quantity,
+                    COALESCE(p.description, '') AS description,
+                    p.status
+                FROM products p
+                LEFT JOIN categories c ON p.category_id = c.id
+                LEFT JOIN suppliers s ON p.supplier_id = s.id
+                ORDER BY p.id ASC";
+        $stmt = db()->query($sql);
+        return $stmt->fetchAll();
     }
 
     public static function findById($id) {
-        $products = self::getAll();
-        foreach ($products as $product) {
-            if ($product["id"] === $id) {
-                return $product;
-            }
-        }
-        return null;
+        $sql = "SELECT
+                    p.id,
+                    p.name,
+                    COALESCE(p.brand, '') AS brand,
+                    COALESCE(c.name, 'Uncategorized') AS category,
+                    COALESCE(s.name, '') AS supplier,
+                    p.price,
+                    p.stock AS quantity,
+                    COALESCE(p.description, '') AS description,
+                    p.status
+                FROM products p
+                LEFT JOIN categories c ON p.category_id = c.id
+                LEFT JOIN suppliers s ON p.supplier_id = s.id
+                WHERE p.id = :id
+                LIMIT 1";
+        $stmt = db()->prepare($sql);
+        $stmt->execute([":id" => (int)$id]);
+        $product = $stmt->fetch();
+        return $product ?: null;
     }
 
     public static function add($data) {
-        $products = self::getAll();
-        $products[] = [
-            "id" => next_id($products, "PRD"),
-            "name" => $data["name"],
-            "brand" => $data["brand"],
-            "category" => $data["category"],
-            "supplier" => $data["supplier"],
-            "price" => (float)$data["price"],
-            "quantity" => (int)$data["quantity"],
-            "description" => $data["description"]
-        ];
-        return save_data("products", $products);
+        $category_id = self::getCategoryIdByName($data["category"]);
+        $supplier_id = self::getSupplierIdByName($data["supplier"]);
+
+        if ($category_id === null || $supplier_id === null) {
+            return false;
+        }
+
+        $stmt = db()->prepare(
+            "INSERT INTO products (name, brand, category_id, supplier_id, description, price, stock, status)
+             VALUES (:name, :brand, :category_id, :supplier_id, :description, :price, :stock, 'Active')"
+        );
+        return $stmt->execute([
+            ":name" => $data["name"],
+            ":brand" => $data["brand"],
+            ":category_id" => $category_id,
+            ":supplier_id" => $supplier_id,
+            ":description" => $data["description"],
+            ":price" => (float)$data["price"],
+            ":stock" => (int)$data["quantity"]
+        ]);
     }
 
     public static function update($id, $data) {
-        $products = self::getAll();
-        $found = false;
+        $category_id = self::getCategoryIdByName($data["category"]);
+        $supplier_id = self::getSupplierIdByName($data["supplier"]);
 
-        foreach ($products as $index => $product) {
-            if ($product["id"] === $id) {
-                $products[$index]["name"] = $data["name"];
-                $products[$index]["brand"] = $data["brand"];
-                $products[$index]["category"] = $data["category"];
-                $products[$index]["supplier"] = $data["supplier"];
-                $products[$index]["price"] = (float)$data["price"];
-                $products[$index]["quantity"] = (int)$data["quantity"];
-                $products[$index]["description"] = $data["description"];
-                $found = true;
-                break;
-            }
-        }
-
-        if (!$found) {
+        if ($category_id === null || $supplier_id === null) {
             return false;
         }
 
-        return save_data("products", $products);
+        $stmt = db()->prepare(
+            "UPDATE products
+             SET name = :name,
+                 brand = :brand,
+                 category_id = :category_id,
+                 supplier_id = :supplier_id,
+                 description = :description,
+                 price = :price,
+                 stock = :stock
+             WHERE id = :id"
+        );
+        return $stmt->execute([
+            ":id" => (int)$id,
+            ":name" => $data["name"],
+            ":brand" => $data["brand"],
+            ":category_id" => $category_id,
+            ":supplier_id" => $supplier_id,
+            ":description" => $data["description"],
+            ":price" => (float)$data["price"],
+            ":stock" => (int)$data["quantity"]
+        ]);
     }
 
     public static function updateStock($id, $quantity, $price) {
-        $products = self::getAll();
-        $found = false;
-
-        foreach ($products as $index => $product) {
-            if ($product["id"] === $id) {
-                $products[$index]["quantity"] = (int)$quantity;
-                $products[$index]["price"] = (float)$price;
-                $found = true;
-                break;
-            }
-        }
-
-        if (!$found) {
+        $existing = self::findById($id);
+        if (!$existing) {
             return false;
         }
 
-        return save_data("products", $products);
+        $stmt = db()->prepare("UPDATE products SET stock = :stock, price = :price WHERE id = :id");
+        return $stmt->execute([
+            ":id" => (int)$id,
+            ":stock" => (int)$quantity,
+            ":price" => (float)$price
+        ]);
+    }
+
+    public static function isReferenced($id) {
+        $stmt1 = db()->prepare("SELECT COUNT(*) FROM order_items WHERE product_id = :id");
+        $stmt1->execute([":id" => (int)$id]);
+        if ((int)$stmt1->fetchColumn() > 0) {
+            return true;
+        }
+
+        $stmt2 = db()->prepare("SELECT COUNT(*) FROM cart_items WHERE product_id = :id");
+        $stmt2->execute([":id" => (int)$id]);
+        return (int)$stmt2->fetchColumn() > 0;
     }
 
     public static function delete($id) {
-        $products = self::getAll();
-        $new_products = [];
-        foreach ($products as $product) {
-            if ($product["id"] !== $id) {
-                $new_products[] = $product;
-            }
+        if (self::isReferenced($id)) {
+            return false;
         }
-        return save_data("products", $new_products);
+
+        try {
+            $stmt = db()->prepare("DELETE FROM products WHERE id = :id");
+            return $stmt->execute([":id" => (int)$id]);
+        } catch (PDOException $e) {
+            return false;
+        }
     }
 
     public static function filter($search = "", $category = "") {
-        $products = self::getAll();
-        $filtered = [];
+        $sql = "SELECT
+                    p.id,
+                    p.name,
+                    COALESCE(p.brand, '') AS brand,
+                    COALESCE(c.name, 'Uncategorized') AS category,
+                    COALESCE(s.name, '') AS supplier,
+                    p.price,
+                    p.stock AS quantity,
+                    COALESCE(p.description, '') AS description,
+                    p.status
+                FROM products p
+                LEFT JOIN categories c ON p.category_id = c.id
+                LEFT JOIN suppliers s ON p.supplier_id = s.id
+                WHERE 1=1";
+        $params = [];
 
-        foreach ($products as $product) {
-            $matches_search = $search === "" ||
-                stripos($product["id"], $search) !== false ||
-                stripos($product["name"], $search) !== false ||
-                stripos($product["brand"], $search) !== false;
-
-            $matches_category = $category === "" || $product["category"] === $category;
-
-            if ($matches_search && $matches_category) {
-                $filtered[] = $product;
-            }
+        if ($search !== "") {
+            $sql .= " AND (CAST(p.id AS CHAR) LIKE :search_id OR p.name LIKE :search_name OR COALESCE(p.brand, '') LIKE :search_brand)";
+            $like = "%" . $search . "%";
+            $params[":search_id"] = $like;
+            $params[":search_name"] = $like;
+            $params[":search_brand"] = $like;
         }
 
-        return $filtered;
+        if ($category !== "") {
+            $sql .= " AND c.name = :category";
+            $params[":category"] = $category;
+        }
+
+        $sql .= " ORDER BY p.id ASC";
+
+        $stmt = db()->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
     }
 
     public static function getLowStock($limit) {
-        $products = self::getAll();
-        $low_products = [];
-
-        foreach ($products as $product) {
-            if ((int)$product["quantity"] <= (int)$limit) {
-                $low_products[] = $product;
-            }
-        }
-
-        return $low_products;
+        $sql = "SELECT
+                    p.id,
+                    p.name,
+                    COALESCE(p.brand, '') AS brand,
+                    COALESCE(c.name, 'Uncategorized') AS category,
+                    COALESCE(s.name, '') AS supplier,
+                    p.price,
+                    p.stock AS quantity,
+                    COALESCE(p.description, '') AS description,
+                    p.status
+                FROM products p
+                LEFT JOIN categories c ON p.category_id = c.id
+                LEFT JOIN suppliers s ON p.supplier_id = s.id
+                WHERE p.stock <= :limit
+                ORDER BY p.stock ASC, p.id ASC";
+        $stmt = db()->prepare($sql);
+        $stmt->bindValue(":limit", (int)$limit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
     }
 
     public static function getStats($limit) {

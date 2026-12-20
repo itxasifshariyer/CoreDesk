@@ -19,7 +19,7 @@ class AuthController {
             } elseif ($role !== "inventory") {
                 $error = "This login is for Inventory Manager only.";
             } else {
-                $user = User::authenticate($user_id, $role, $password);
+                $user = User::authenticate($user_id, "Inventory Manager", $password);
 
                 if ($user) {
                     session_regenerate_id(true);

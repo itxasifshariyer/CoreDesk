@@ -1,40 +1,55 @@
 <?php
 class Supplier {
     public static function getAll() {
-        return load_data("suppliers");
+        $sql = "SELECT
+                    id,
+                    name,
+                    COALESCE(contact_person, '') AS person,
+                    COALESCE(phone, '') AS phone,
+                    COALESCE(email, '') AS email,
+                    COALESCE(address, '') AS address
+                FROM suppliers
+                ORDER BY id ASC";
+        $stmt = db()->query($sql);
+        return $stmt->fetchAll();
     }
 
     public static function existsByName($name) {
-        $suppliers = self::getAll();
-        foreach ($suppliers as $supplier) {
-            if ($supplier["name"] === $name) {
-                return true;
-            }
-        }
-        return false;
+        $stmt = db()->prepare("SELECT id FROM suppliers WHERE name = :name LIMIT 1");
+        $stmt->execute([":name" => $name]);
+        return (bool)$stmt->fetch();
     }
 
     public static function add($data) {
-        $suppliers = self::getAll();
-        $suppliers[] = [
-            "id" => next_id($suppliers, "SUP"),
-            "name" => $data["name"],
-            "person" => $data["person"],
-            "phone" => $data["phone"],
-            "email" => $data["email"],
-            "address" => $data["address"]
-        ];
-        return save_data("suppliers", $suppliers);
+        $stmt = db()->prepare(
+            "INSERT INTO suppliers (name, contact_person, phone, email, address)
+             VALUES (:name, :contact_person, :phone, :email, :address)"
+        );
+        return $stmt->execute([
+            ":name" => $data["name"],
+            ":contact_person" => $data["person"],
+            ":phone" => $data["phone"],
+            ":email" => $data["email"],
+            ":address" => $data["address"]
+        ]);
+    }
+
+    public static function hasProducts($id) {
+        $stmt = db()->prepare("SELECT COUNT(*) FROM products WHERE supplier_id = :id");
+        $stmt->execute([":id" => (int)$id]);
+        return (int)$stmt->fetchColumn() > 0;
     }
 
     public static function delete($id) {
-        $suppliers = self::getAll();
-        $new_suppliers = [];
-        foreach ($suppliers as $supplier) {
-            if ($supplier["id"] !== $id) {
-                $new_suppliers[] = $supplier;
-            }
+        if (self::hasProducts($id)) {
+            return false;
         }
-        return save_data("suppliers", $new_suppliers);
+
+        try {
+            $stmt = db()->prepare("DELETE FROM suppliers WHERE id = :id");
+            return $stmt->execute([":id" => (int)$id]);
+        } catch (PDOException $e) {
+            return false;
+        }
     }
 }

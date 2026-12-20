@@ -7,8 +7,12 @@ class ManageProductsController {
         require_login();
 
         if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_id"])) {
-            Product::delete($_POST["delete_id"]);
-            set_message("Product deleted successfully.");
+            $deleted = Product::delete($_POST["delete_id"]);
+            if ($deleted) {
+                set_message("Product deleted successfully.");
+            } else {
+                set_message("Cannot delete this product because it is linked to existing orders or customer carts.", "error");
+            }
             redirect_to("manage-products");
         }
 

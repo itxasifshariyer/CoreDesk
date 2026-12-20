@@ -43,8 +43,12 @@ class SuppliersController {
         }
 
         if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_id"])) {
-            Supplier::delete($_POST["delete_id"]);
-            set_message("Supplier deleted successfully.");
+            $deleted = Supplier::delete($_POST["delete_id"]);
+            if ($deleted) {
+                set_message("Supplier deleted successfully.");
+            } else {
+                set_message("Cannot delete this supplier because products are linked to it.", "error");
+            }
             redirect_to("suppliers");
         }
 
