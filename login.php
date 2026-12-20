@@ -11,15 +11,15 @@ $enteredId = isset($_POST["userid"]) ? cleanInput($_POST["userid"]) : "";
 $enteredPassword = isset($_POST["password"]) ? $_POST["password"] : "";
 
 if ($enteredId === "" && $enteredPassword === "") {
-$phpError = "Server Validation: Please enter both User ID and Password.";
+$phpError = "Please enter both User ID and Password.";
 } elseif ($enteredId === "") {
-$phpError = "Server Validation: User ID cannot be empty.";
+$phpError = "User ID cannot be empty.";
 } elseif ($enteredPassword === "") {
-$phpError = "Server Validation: Password cannot be empty.";
+$phpError = "Password cannot be empty.";
 } elseif (!isValidUser($selectedRole, $enteredId, $phpUsers)) {
-$phpError = "Server Validation: Invalid role or User ID format.";
+$phpError = "Invalid role or User ID format.";
 } elseif (!credentialsMatch($selectedRole, $enteredId, $enteredPassword, $phpUsers)) {
-$phpError = "Server Validation: User ID or Password does not match!";
+$phpError = "User ID or Password does not match!";
 } else {
 $_SESSION["logged_in"] = true;
 $_SESSION["role"] = $selectedRole;
@@ -73,7 +73,7 @@ exit();
 </div>
 
 <p id="loginErrorMsg" class="form-error-msg" <?php if ($phpError !== "") echo 'style="display:block;"'; ?>>
-<?php echo $phpError; ?>
+<?php echo htmlspecialchars($phpError); ?>
 </p>
 
 <button type="submit" name="login_btn" class="login-btn">Login</button>

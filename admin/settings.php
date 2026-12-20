@@ -40,7 +40,7 @@ $shopPhpMsg = "Server Validation: Shop Address cannot be empty.";
 } elseif ($shopTaxVal === "" || !is_numeric($shopTaxVal) || floatval($shopTaxVal) < 0 || floatval($shopTaxVal) > 100) {
 $shopPhpMsg = "Server Validation: Default VAT / Tax must be between 0% and 100%.";
 } else {
-$shopPhpMsg = "Server Validation Passed: Shop information saved by PHP!";
+$shopPhpMsg = "Shop information saved successfully!";
 $shopPhpSuccess = true;
 }
 }
@@ -56,7 +56,7 @@ $prefPhpMsg = "Server Validation: Low Stock Alert Threshold must be between 1 an
 } elseif ($warrantyPeriodVal === "" || !is_numeric($warrantyPeriodVal) || intval($warrantyPeriodVal) < 0 || intval($warrantyPeriodVal) > 60) {
 $prefPhpMsg = "Server Validation: Default Component Warranty must be between 0 and 60 months.";
 } else {
-$prefPhpMsg = "Server Validation Passed: Inventory & system preferences saved by PHP!";
+$prefPhpMsg = "Inventory & system preferences saved successfully!";
 $prefPhpSuccess = true;
 }
 }
@@ -75,7 +75,7 @@ $secPhpMsg = "Server Validation: New password must be at least 3 characters long
 } elseif ($newPass !== $confirmPass) {
 $secPhpMsg = "Server Validation: New password and confirm password do not match!";
 } else {
-$secPhpMsg = "Server Validation Passed: Admin password validated and updated by PHP!";
+$secPhpMsg = "Admin password updated successfully!";
 $secPhpSuccess = true;
 }
 }
@@ -172,7 +172,7 @@ Manage your computer shop details, inventory alerts, and admin security.
 </div>
 </div>
 <p id="shopSettingsMsg" class="<?php echo $shopPhpSuccess ? 'form-success-msg' : 'form-error-msg'; ?>" style="<?php if ($shopPhpMsg !== '') echo 'display:block;'; ?>">
-<?php echo $shopPhpMsg; ?>
+<?php echo htmlspecialchars($shopPhpMsg); ?>
 </p>
 <button type="submit" name="save_shop_btn" class="add-btn">Save Shop Info</button>
 </form>
@@ -201,7 +201,7 @@ Auto-generate Order IDs for new sales
 </label>
 </div>
 <p id="prefSettingsMsg" class="<?php echo $prefPhpSuccess ? 'form-success-msg' : 'form-error-msg'; ?>" style="<?php if ($prefPhpMsg !== '') echo 'display:block;'; ?>">
-<?php echo $prefPhpMsg; ?>
+<?php echo htmlspecialchars($prefPhpMsg); ?>
 </p>
 <button type="submit" name="save_pref_btn" class="add-btn">Save Preferences</button>
 </form>
@@ -227,7 +227,7 @@ Auto-generate Order IDs for new sales
 </div>
 </div>
 <p id="securitySettingsMsg" class="<?php echo $secPhpSuccess ? 'form-success-msg' : 'form-error-msg'; ?>" style="<?php if ($secPhpMsg !== '') echo 'display:block;'; ?>">
-<?php echo $secPhpMsg; ?>
+<?php echo htmlspecialchars($secPhpMsg); ?>
 </p>
 <button type="submit" name="update_pass_btn" class="add-btn">Update Password</button>
 </form>

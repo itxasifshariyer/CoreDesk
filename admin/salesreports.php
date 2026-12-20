@@ -10,6 +10,7 @@ $selectedSaleCategory = "Graphics Card";
 $enteredSaleQty = "1";
 $enteredSaleAmount = "";
 $selectedSaleStatus = "Paid";
+$addedSale = null;
 
 function isValidSale($customer, $product, $category, $qtyRaw, $amountRaw, $status) {
 $allowedCategories = array("Graphics Card", "Processor", "Memory", "Storage", "Accessories");
@@ -57,8 +58,19 @@ if ($validationError !== "") {
 $salesPhpMsg = $validationError;
 $salesPhpSuccess = false;
 } else {
-$salesPhpMsg = "Server Validation Passed: Sale of '" . $enteredSaleProduct . "' to " . $enteredSaleCustomer . " validated by PHP!";
+$salesPhpMsg = "Sale of '" . $enteredSaleProduct . "' to " . $enteredSaleCustomer . " recorded successfully!";
 $salesPhpSuccess = true;
+
+$addedSale = array(
+"date" => date("Y-m-d"),
+"customer" => $enteredSaleCustomer,
+"product" => $enteredSaleProduct,
+"category" => $selectedSaleCategory,
+"qty" => intval($enteredSaleQty),
+"amount" => floatval($enteredSaleAmount),
+"status" => $selectedSaleStatus
+);
+
 $enteredSaleCustomer = "";
 $enteredSaleProduct = "";
 $enteredSaleQty = "1";
@@ -198,7 +210,7 @@ value="<?php echo htmlspecialchars($enteredSaleAmount); ?>"
 
 <button type="submit" name="add_sale_btn" class="add-btn">+ Record Sale</button>
 <p id="salesFormMsg" class="<?php echo $salesPhpSuccess ? 'form-success-msg' : 'form-error-msg'; ?>" style="grid-column: 1 / -1; <?php if ($salesPhpMsg !== '') echo 'display:block;'; ?>">
-<?php echo $salesPhpMsg; ?>
+<?php echo htmlspecialchars($salesPhpMsg); ?>
 </p>
 </form>
 
@@ -262,5 +274,23 @@ Print Report
 </div>
 
 <script src="../login.js"></script>
+<?php if ($addedSale !== null) { ?>
+<script>
+window.addEventListener("load", function () {
+    salesRecords.unshift({
+        id: "ORD" + nextOrderNumber,
+        date: <?php echo json_encode($addedSale["date"]); ?>,
+        customer: <?php echo json_encode($addedSale["customer"]); ?>,
+        product: <?php echo json_encode($addedSale["product"]); ?>,
+        category: <?php echo json_encode($addedSale["category"]); ?>,
+        qty: <?php echo json_encode($addedSale["qty"]); ?>,
+        amount: <?php echo json_encode($addedSale["amount"]); ?>,
+        status: <?php echo json_encode($addedSale["status"]); ?>
+    });
+    nextOrderNumber++;
+    renderSales();
+});
+</script>
+<?php } ?>
 </body>
 </html>

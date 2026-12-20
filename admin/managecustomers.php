@@ -9,6 +9,7 @@ $enteredCustEmail = "";
 $enteredCustPhone = "";
 $selectedCustTier = "Regular";
 $selectedCustStatus = "Active";
+$addedCust = null;
 
 function isValidCustomer($name, $email, $phone, $tier, $status) {
 $allowedTiers = array("Regular", "VIP", "Corporate");
@@ -53,6 +54,15 @@ $custPhpSuccess = false;
 } else {
 $custPhpMsg = "Server Validation Passed: Customer '" . $enteredCustName . "' (" . $selectedCustTier . ") validated by PHP!";
 $custPhpSuccess = true;
+
+$addedCust = array(
+"name" => $enteredCustName,
+"email" => $enteredCustEmail,
+"phone" => $enteredCustPhone,
+"tier" => $selectedCustTier,
+"status" => $selectedCustStatus
+);
+
 $enteredCustName = "";
 $enteredCustEmail = "";
 $enteredCustPhone = "";
@@ -178,7 +188,7 @@ value="<?php echo htmlspecialchars($enteredCustPhone); ?>"
 
 <button type="submit" name="add_cust_btn" class="add-btn">+ Add Customer</button>
 <p id="custFormMsg" class="<?php echo $custPhpSuccess ? 'form-success-msg' : 'form-error-msg'; ?>" style="grid-column: 1 / -1; <?php if ($custPhpMsg !== '') echo 'display:block;'; ?>">
-<?php echo $custPhpMsg; ?>
+<?php echo htmlspecialchars($custPhpMsg); ?>
 </p>
 </form>
 
@@ -235,5 +245,22 @@ oninput="filterCustomers()"
 </div>
 
 <script src="../login.js"></script>
+<?php if ($addedCust !== null) { ?>
+<script>
+window.addEventListener("load", function () {
+    customerRecords.unshift({
+        id: "CUST" + nextCustNumber,
+        name: <?php echo json_encode($addedCust["name"]); ?>,
+        email: <?php echo json_encode($addedCust["email"]); ?>,
+        phone: <?php echo json_encode($addedCust["phone"]); ?>,
+        tier: <?php echo json_encode($addedCust["tier"]); ?>,
+        orders: 0,
+        status: <?php echo json_encode($addedCust["status"]); ?>
+    });
+    nextCustNumber++;
+    renderCustomers();
+});
+</script>
+<?php } ?>
 </body>
 </html>

@@ -41,7 +41,7 @@ field.classList.remove("input-error");
 // login and logout
 
 var users = {
-admin: { id: "ADM101", password: "123", redirect: "admin/admin.dashboard.php" },
+admin: { id: "ADM101", password: "123", redirect: "index.php?page=dashboard" },
 customer: {
 id: "CUST101",
 password: "123",
@@ -69,7 +69,7 @@ if (enteredId === "" && enteredPassword === "") {
 event.preventDefault();
 showFormMsg(
 "loginErrorMsg",
-"JS Validation: Please enter your User ID and Password.",
+"Please enter your User ID and Password.",
 false,
 ["userid", "password"]
 );
@@ -78,7 +78,7 @@ return false;
 
 if (enteredId === "") {
 event.preventDefault();
-showFormMsg("loginErrorMsg", "JS Validation: User ID is required.", false, [
+showFormMsg("loginErrorMsg", "User ID is required.", false, [
 "userid",
 ]);
 return false;
@@ -88,7 +88,7 @@ if (enteredPassword === "") {
 event.preventDefault();
 showFormMsg(
 "loginErrorMsg",
-"JS Validation: Password is required.",
+"Password is required.",
 false,
 ["password"]
 );
@@ -109,11 +109,11 @@ passwordInput.type = "password";
 }
 
 function handleLogout() {
-window.location.href = "../logout.php";
+window.location.href = "index.php?page=logout";
 }
 
 function goToAdminProfile() {
-window.location.href = "userprofile.html";
+window.location.href = "index.php?page=profile";
 }
 
 // shop settings
@@ -520,7 +520,7 @@ if (empNameVal === "") {
 event.preventDefault();
 showFormMsg(
 "empFormMsg",
-"JS Validation: Please enter the employee's full name.",
+"Please enter the employee's full name.",
 false,
 ["empName"]
 );
@@ -1458,25 +1458,25 @@ var stockRaw = document.getElementById("prodStock").value;
 
 if (prodNameVal === "") {
 event.preventDefault();
-showFormMsg("prodFormMsg", "JS Validation: Please enter the Product Name.", false, ["prodName"]);
+showFormMsg("prodFormMsg", "Please enter the Product Name.", false, ["prodName"]);
 return false;
 }
 
 if (prodBrandVal === "") {
 event.preventDefault();
-showFormMsg("prodFormMsg", "JS Validation: Please enter the Brand Name.", false, ["prodBrand"]);
+showFormMsg("prodFormMsg", "Please enter the Brand Name.", false, ["prodBrand"]);
 return false;
 }
 
 if (priceRaw === "") {
 event.preventDefault();
-showFormMsg("prodFormMsg", "JS Validation: Please enter the Unit Price.", false, ["prodPrice"]);
+showFormMsg("prodFormMsg", "Please enter the Unit Price.", false, ["prodPrice"]);
 return false;
 }
 
 if (stockRaw === "") {
 event.preventDefault();
-showFormMsg("prodFormMsg", "JS Validation: Please enter the Stock Quantity.", false, ["prodStock"]);
+showFormMsg("prodFormMsg", "Please enter the Stock Quantity.", false, ["prodStock"]);
 return false;
 }
 
@@ -1493,25 +1493,25 @@ var amountRaw = document.getElementById("saleAmount").value;
 
 if (customerVal === "") {
 event.preventDefault();
-showFormMsg("salesFormMsg", "JS Validation: Please enter the Customer Name.", false, ["saleCustomer"]);
+showFormMsg("salesFormMsg", "Please enter the Customer Name.", false, ["saleCustomer"]);
 return false;
 }
 
 if (productVal === "") {
 event.preventDefault();
-showFormMsg("salesFormMsg", "JS Validation: Please enter the Product Name.", false, ["saleProduct"]);
+showFormMsg("salesFormMsg", "Please enter the Product Name.", false, ["saleProduct"]);
 return false;
 }
 
 if (qtyRaw === "" || Number(qtyRaw) < 1) {
 event.preventDefault();
-showFormMsg("salesFormMsg", "JS Validation: Quantity must be at least 1.", false, ["saleQty"]);
+showFormMsg("salesFormMsg", "Quantity must be at least 1.", false, ["saleQty"]);
 return false;
 }
 
 if (amountRaw === "") {
 event.preventDefault();
-showFormMsg("salesFormMsg", "JS Validation: Please enter the Total Amount.", false, ["saleAmount"]);
+showFormMsg("salesFormMsg", "Please enter the Total Amount.", false, ["saleAmount"]);
 return false;
 }
 
@@ -1527,19 +1527,19 @@ var custPhoneVal = document.getElementById("custPhone").value.trim();
 
 if (custNameVal === "") {
 event.preventDefault();
-showFormMsg("custFormMsg", "JS Validation: Please enter the customer's full name.", false, ["custName"]);
+showFormMsg("custFormMsg", "Please enter the customer's full name.", false, ["custName"]);
 return false;
 }
 
 if (custEmailVal === "") {
 event.preventDefault();
-showFormMsg("custFormMsg", "JS Validation: Please enter the customer's email address.", false, ["custEmail"]);
+showFormMsg("custFormMsg", "Please enter the customer's email address.", false, ["custEmail"]);
 return false;
 }
 
 if (custPhoneVal === "") {
 event.preventDefault();
-showFormMsg("custFormMsg", "JS Validation: Please enter the customer's phone number.", false, ["custPhone"]);
+showFormMsg("custFormMsg", "Please enter the customer's phone number.", false, ["custPhone"]);
 return false;
 }
 
@@ -1558,31 +1558,31 @@ var taxRaw = document.getElementById("shopTax").value;
 
 if (nameVal === "") {
 event.preventDefault();
-showFormMsg("shopSettingsMsg", "JS Validation: Shop Name cannot be empty.", false, ["shopName"]);
+showFormMsg("shopSettingsMsg", "Shop Name cannot be empty.", false, ["shopName"]);
 return false;
 }
 
 if (emailVal === "") {
 event.preventDefault();
-showFormMsg("shopSettingsMsg", "JS Validation: Support Email cannot be empty.", false, ["shopEmail"]);
+showFormMsg("shopSettingsMsg", "Support Email cannot be empty.", false, ["shopEmail"]);
 return false;
 }
 
 if (phoneVal === "") {
 event.preventDefault();
-showFormMsg("shopSettingsMsg", "JS Validation: Contact Phone cannot be empty.", false, ["shopPhone"]);
+showFormMsg("shopSettingsMsg", "Contact Phone cannot be empty.", false, ["shopPhone"]);
 return false;
 }
 
 if (addressVal === "") {
 event.preventDefault();
-showFormMsg("shopSettingsMsg", "JS Validation: Shop Address cannot be empty.", false, ["shopAddress"]);
+showFormMsg("shopSettingsMsg", "Shop Address cannot be empty.", false, ["shopAddress"]);
 return false;
 }
 
 if (taxRaw === "") {
 event.preventDefault();
-showFormMsg("shopSettingsMsg", "JS Validation: Default VAT / Tax cannot be empty.", false, ["shopTax"]);
+showFormMsg("shopSettingsMsg", "Default VAT / Tax cannot be empty.", false, ["shopTax"]);
 return false;
 }
 
@@ -1597,13 +1597,13 @@ var warrantyRaw = document.getElementById("warrantyPeriod").value;
 
 if (limitRaw === "") {
 event.preventDefault();
-showFormMsg("prefSettingsMsg", "JS Validation: Low Stock Threshold is required.", false, ["lowStockLimit"]);
+showFormMsg("prefSettingsMsg", "Low Stock Threshold is required.", false, ["lowStockLimit"]);
 return false;
 }
 
 if (warrantyRaw === "") {
 event.preventDefault();
-showFormMsg("prefSettingsMsg", "JS Validation: Warranty Period is required.", false, ["warrantyPeriod"]);
+showFormMsg("prefSettingsMsg", "Warranty Period is required.", false, ["warrantyPeriod"]);
 return false;
 }
 
@@ -1619,19 +1619,47 @@ var confirmPass = document.getElementById("confirmPassword").value;
 
 if (currentPass === "") {
 event.preventDefault();
-showFormMsg("securitySettingsMsg", "JS Validation: Please enter your current password.", false, ["currentPassword"]);
+showFormMsg("securitySettingsMsg", "Please enter your current password.", false, ["currentPassword"]);
 return false;
 }
 
 if (newPass === "") {
 event.preventDefault();
-showFormMsg("securitySettingsMsg", "JS Validation: Please enter a new password.", false, ["newPassword"]);
+showFormMsg("securitySettingsMsg", "Please enter a new password.", false, ["newPassword"]);
 return false;
 }
 
 if (confirmPass === "") {
 event.preventDefault();
-showFormMsg("securitySettingsMsg", "JS Validation: Please confirm your new password.", false, ["confirmPassword"]);
+showFormMsg("securitySettingsMsg", "Please confirm your new password.", false, ["confirmPassword"]);
+return false;
+}
+
+return true;
+}
+
+function validateProfileDual(event) {
+clearFormMsg("profileFormMsg", ["profFullName", "profEmail", "profPhone"]);
+
+var fullNameVal = document.getElementById("profFullName").value.trim();
+var emailVal = document.getElementById("profEmail").value.trim();
+var phoneVal = document.getElementById("profPhone").value.trim();
+
+if (fullNameVal === "") {
+event.preventDefault();
+showFormMsg("profileFormMsg", "Please enter your Full Name.", false, ["profFullName"]);
+return false;
+}
+
+if (emailVal === "") {
+event.preventDefault();
+showFormMsg("profileFormMsg", "Please enter your Email Address.", false, ["profEmail"]);
+return false;
+}
+
+if (phoneVal === "") {
+event.preventDefault();
+showFormMsg("profileFormMsg", "Please enter your Phone Number.", false, ["profPhone"]);
 return false;
 }
 

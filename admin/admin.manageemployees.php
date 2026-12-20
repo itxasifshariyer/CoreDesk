@@ -7,6 +7,7 @@ $empPhpSuccess = false;
 $enteredEmpName = "";
 $selectedEmpPos = "Senior Technician";
 $selectedEmpStatus = "Active";
+$addedEmp = null;
 
 function isValidEmployee($name, $position, $status) {
 $allowedPositions = array(
@@ -43,6 +44,13 @@ $empPhpSuccess = false;
 } else {
 $empPhpMsg = "Server Validation Passed: Employee '" . $enteredEmpName . "' (" . $selectedEmpPos . ") validated by PHP!";
 $empPhpSuccess = true;
+
+$addedEmp = array(
+"name" => $enteredEmpName,
+"position" => $selectedEmpPos,
+"status" => $selectedEmpStatus
+);
+
 $enteredEmpName = "";
 }
 }
@@ -133,7 +141,7 @@ value="<?php echo htmlspecialchars($enteredEmpName); ?>"
 <button type="submit" name="add_emp_btn" class="add-btn">+ Add Employee</button>
 
 <p id="empFormMsg" class="<?php echo $empPhpSuccess ? 'form-success-msg' : 'form-error-msg'; ?>" style="grid-column: 1 / -1; <?php if ($empPhpMsg !== '') echo 'display:block;'; ?>">
-<?php echo $empPhpMsg; ?>
+<?php echo htmlspecialchars($empPhpMsg); ?>
 </p>
 </form>
 
@@ -174,5 +182,19 @@ oninput="filterEmployees()"
 </div>
 
 <script src="../login.js"></script>
+<?php if ($addedEmp !== null) { ?>
+<script>
+window.addEventListener("load", function () {
+    employees.push({
+        id: "EMP" + nextEmpNumber,
+        name: <?php echo json_encode($addedEmp["name"]); ?>,
+        position: <?php echo json_encode($addedEmp["position"]); ?>,
+        status: <?php echo json_encode($addedEmp["status"]); ?>
+    });
+    nextEmpNumber++;
+    filterEmployees();
+});
+</script>
+<?php } ?>
 </body>
 </html>

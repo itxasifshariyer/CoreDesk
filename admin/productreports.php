@@ -9,6 +9,7 @@ $enteredProdBrand = "";
 $selectedProdCategory = "Graphics Card";
 $enteredProdPrice = "";
 $enteredProdStock = "";
+$addedProd = null;
 
 function isValidProduct($name, $brand, $category, $priceRaw, $stockRaw) {
 $allowedCategories = array(
@@ -61,8 +62,17 @@ if ($validationError !== "") {
 $prodPhpMsg = $validationError;
 $prodPhpSuccess = false;
 } else {
-$prodPhpMsg = "Server Validation Passed: Product '" . $enteredProdName . "' (" . $enteredProdBrand . ") validated by PHP!";
+$prodPhpMsg = "Product '" . $enteredProdName . "' (" . $enteredProdBrand . ") validated and added successfully!";
 $prodPhpSuccess = true;
+
+$addedProd = array(
+"name" => $enteredProdName,
+"brand" => $enteredProdBrand,
+"category" => $selectedProdCategory,
+"price" => floatval($enteredProdPrice),
+"stock" => intval($enteredProdStock)
+);
+
 $enteredProdName = "";
 $enteredProdBrand = "";
 $enteredProdPrice = "";
@@ -208,7 +218,7 @@ value="<?php echo htmlspecialchars($enteredProdStock); ?>"
 
 <button type="submit" name="add_prod_btn" class="add-btn">+ Add Product</button>
 <p id="prodFormMsg" class="<?php echo $prodPhpSuccess ? 'form-success-msg' : 'form-error-msg'; ?>" style="grid-column: 1 / -1; <?php if ($prodPhpMsg !== '') echo 'display:block;'; ?>">
-<?php echo $prodPhpMsg; ?>
+<?php echo htmlspecialchars($prodPhpMsg); ?>
 </p>
 </form>
 
@@ -276,5 +286,21 @@ Print Report
 </div>
 
 <script src="../login.js"></script>
+<?php if ($addedProd !== null) { ?>
+<script>
+window.addEventListener("load", function () {
+    productRecords.unshift({
+        id: "PRD" + nextProdNumber,
+        name: <?php echo json_encode($addedProd["name"]); ?>,
+        brand: <?php echo json_encode($addedProd["brand"]); ?>,
+        category: <?php echo json_encode($addedProd["category"]); ?>,
+        price: <?php echo json_encode($addedProd["price"]); ?>,
+        stock: <?php echo json_encode($addedProd["stock"]); ?>
+    });
+    nextProdNumber++;
+    renderProducts();
+});
+</script>
+<?php } ?>
 </body>
 </html>
