@@ -23,13 +23,13 @@
             </tr>
             <?php if (count($low_products) > 0): ?>
                 <?php foreach ($low_products as $product): ?>
-                    <?php $status = product_status($product["quantity"], $limit); ?>
+                    <?php $status = getStockStatus($product["quantity"], $limit); ?>
                     <tr>
-                        <td><?php echo e($product["id"]); ?></td>
-                        <td><?php echo e($product["name"]); ?></td>
-                        <td><?php echo e($product["category"]); ?></td>
+                        <td><?php echo show($product["id"]); ?></td>
+                        <td><?php echo show($product["name"]); ?></td>
+                        <td><?php echo show($product["category"]); ?></td>
                         <td><?php echo (int)$product["quantity"]; ?></td>
-                        <td class="low"><?php echo e($status); ?></td>
+                        <td class="low"><?php echo show($status); ?></td>
                     </tr>
                 <?php endforeach; ?>
             <?php else: ?>
@@ -41,7 +41,7 @@
 
 <div class="box">
     <h3>Stock Alert Setting</h3>
-    <form method="post" action="<?php echo e(url('low-stock')); ?>">
+    <form method="post" action="<?php echo pageLink('lowstock'); ?>">
         <label>Low Stock Threshold:</label>
         <input type="number" name="limit" value="<?php echo (int)$limit; ?>" min="0" step="1" required>
         <div class="buttons">

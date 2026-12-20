@@ -22,7 +22,7 @@
 <div class="content-card">
     <div class="card-title-row">
         <h3>Low Stock Products</h3>
-        <a href="<?php echo e(url('low-stock')); ?>" class="outline-link">View All</a>
+        <a href="<?php echo pageLink('lowstock'); ?>" class="outline-link">View All</a>
     </div>
     <div class="table-area">
         <table class="data-table">
@@ -35,10 +35,10 @@
             <?php if (count($low_products) > 0): ?>
                 <?php foreach ($low_products as $product): ?>
                     <tr>
-                        <td><?php echo e($product["id"]); ?></td>
-                        <td><?php echo e($product["name"]); ?></td>
-                        <td><?php echo e($product["category"]); ?></td>
-                        <td class="low"><?php echo (int)$product["quantity"]; ?> Units (<?php echo e(product_status($product["quantity"], $limit)); ?>)</td>
+                        <td><?php echo show($product["id"]); ?></td>
+                        <td><?php echo show($product["name"]); ?></td>
+                        <td><?php echo show($product["category"]); ?></td>
+                        <td class="low"><?php echo (int)$product["quantity"]; ?> Units (<?php echo show(getStockStatus($product["quantity"], $limit)); ?>)</td>
                     </tr>
                 <?php endforeach; ?>
             <?php else: ?>

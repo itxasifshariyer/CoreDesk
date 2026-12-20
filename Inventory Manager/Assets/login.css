@@ -5,7 +5,7 @@
   font-family: Arial, sans-serif;
 }
 
-/* Full-screen purple gradient background */
+/* Full-screen purple gradient background for login page */
 body {
   min-height: 100vh;
   height: auto;
@@ -16,7 +16,6 @@ body {
   background: linear-gradient(135deg, #6c5ce7 0%, #4834d4 45%, #1e1338 100%);
 }
 
-/* Dark login card */
 .login-card {
   background-color: #1c142e;
   width: 340px;
@@ -33,7 +32,6 @@ body {
   font-weight: bold;
 }
 
-/* Blank placeholder box for the banner image */
 .image-placeholder {
   width: 100%;
   height: 115px;
@@ -49,7 +47,6 @@ body {
   object-fit: cover;
 }
 
-/* Form fields */
 .input-group {
   margin-bottom: 15px;
 }
@@ -73,7 +70,6 @@ body {
   outline: none;
 }
 
-/* Password field with eye icon */
 .password-wrapper {
   position: relative;
 }
@@ -93,7 +89,6 @@ body {
   user-select: none;
 }
 
-/* Purple login button */
 .login-btn {
   width: 100%;
   padding: 11px;
@@ -112,27 +107,19 @@ body {
   background-color: #7722c2;
 }
 
-.error {
-  color: #ff7991;
-  font-size: 12px;
-  margin: 0 0 12px;
-  text-align: center;
+.form-error-msg {
+  display: none;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: rgba(224, 108, 117, 0.16);
+  border: 1px solid rgba(224, 108, 117, 0.45);
+  color: #ff7675;
+  font-size: 12.5px;
+  font-weight: bold;
 }
 
-.remember-row {
-  margin-bottom: 12px;
-}
-
-.remember-row label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: #e0dce8;
-  cursor: pointer;
-}
-
-.remember-row input[type="checkbox"] {
-  width: auto;
-  cursor: pointer;
+.input-error {
+  border: 1.5px solid #ff7675 !important;
+  background-color: #fff5f5 !important;
 }

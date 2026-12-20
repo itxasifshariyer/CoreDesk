@@ -1,121 +1,97 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+session_start();
+
+// Database connection (XAMPP localhost)
+$conn = mysqli_connect("localhost", "root", "", "coredesk");
+
+if (!$conn) {
+    die("Database connection failed.");
 }
 
-define("BASE_PATH", __DIR__);
-define("DB_HOST", "localhost");
-define("DB_NAME", "coredesk");
-define("DB_USER", "root");
-define("DB_PASS", "");
-define("DB_CHARSET", "utf8mb4");
+// Show text safely in HTML
+function show($text) {
+    return htmlspecialchars((string)$text);
+}
 
-function db() {
-    static $pdo = null;
-
-    if ($pdo === null) {
-        $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
-        $options = [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false
-        ];
-
-        try {
-            $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
-        } catch (PDOException $e) {
-            die("Database connection failed. Make sure MySQL is running in XAMPP and database '" . DB_NAME . "' exists. Error: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, "UTF-8"));
-        }
+// Make page link
+function pageLink($page, $id = "") {
+    if ($id != "") {
+        return "index.php?page=" . $page . "&id=" . $id;
     }
-
-    return $pdo;
+    return "index.php?page=" . $page;
 }
 
-function e($value) {
-    return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
-}
-
-function url($page, $params = []) {
-    $query = array_merge(["page" => $page], $params);
-    return "index.php?" . http_build_query($query);
-}
-
-function redirect_to($page, $params = []) {
-    header("Location: " . url($page, $params));
+// Go to another page
+function goToPage($page) {
+    header("Location: index.php?page=" . $page);
     exit;
 }
 
-function set_app_cookie($name, $value, $days = 7) {
-    setcookie($name, $value, [
-        "expires" => time() + ($days * 86400),
-        "path" => "/",
-        "httponly" => true,
-        "samesite" => "Lax"
-    ]);
-}
-
-function clear_app_cookie($name) {
-    setcookie($name, "", [
-        "expires" => time() - 3600,
-        "path" => "/",
-        "httponly" => true,
-        "samesite" => "Lax"
-    ]);
-}
-
-function set_message($message, $type = "success") {
-    $_SESSION["message"] = $message;
+// Flash message stored in session
+function setMessage($text, $type = "success") {
+    $_SESSION["message"] = $text;
     $_SESSION["message_type"] = $type;
 }
 
-function show_message() {
-    if (!empty($_SESSION["message"])) {
-        $message = e($_SESSION["message"]);
-        $type = !empty($_SESSION["message_type"]) ? $_SESSION["message_type"] : "success";
-        echo '<p class="' . e($type === "error" ? "error" : "message") . '">' . $message . '</p>';
-        unset($_SESSION["message"], $_SESSION["message_type"]);
+function showMessage() {
+    if (isset($_SESSION["message"])) {
+        $type = "message";
+        if (isset($_SESSION["message_type"]) && $_SESSION["message_type"] == "error") {
+            $type = "error";
+        }
+        echo '<p class="' . $type . '">' . show($_SESSION["message"]) . '</p>';
+        unset($_SESSION["message"]);
+        unset($_SESSION["message_type"]);
     }
 }
 
-function get_current_user_data() {
-    if (empty($_SESSION["user_id"])) {
+// Get current logged in user from database
+function getLoggedInUser($conn) {
+    if (!isset($_SESSION["user_id"])) {
         return null;
     }
 
-    $stmt = db()->prepare("SELECT id, name, email, role, password FROM users WHERE id = :id LIMIT 1");
-    $stmt->execute([":id" => $_SESSION["user_id"]]);
-    $user = $stmt->fetch();
+    $id = mysqli_real_escape_string($conn, $_SESSION["user_id"]);
+    $sql = "SELECT * FROM users WHERE id = '$id'";
+    $result = mysqli_query($conn, $sql);
+    $user = mysqli_fetch_assoc($result);
 
-    return $user ?: null;
+    if ($user) {
+        return $user;
+    }
+    return null;
 }
 
-function require_login() {
-    if (!get_current_user_data()) {
-        redirect_to("login");
+// Send user to login page if not logged in
+function checkLogin($conn) {
+    if (getLoggedInUser($conn) == null) {
+        goToPage("login");
     }
 }
 
-function product_status($quantity, $limit) {
-    if ((int)$quantity === 0) {
+// Stock status text
+function getStockStatus($qty, $limit) {
+    if ($qty == 0) {
         return "Out of Stock";
     }
-    if ((int)$quantity <= (int)$limit) {
+    if ($qty <= $limit) {
         return "Low Stock";
     }
     return "In Stock";
 }
 
-function render_header($active_page, $page_title) {
-    $header_user = get_current_user_data();
-    $header_name = $header_user ? $header_user["name"] : "Inventory Manager";
-    $header_user_id = $header_user ? $header_user["id"] : "INV101";
+// Top header and sidebar menu
+function showHeader($conn, $activePage, $pageTitle) {
+    $user = getLoggedInUser($conn);
+    $userName = $user ? $user["name"] : "Inventory Manager";
+    $userId = $user ? $user["id"] : "INV101";
     ?>
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?php echo e($page_title); ?> - CoreDesk</title>
+    <title><?php echo show($pageTitle); ?> - CoreDesk</title>
     <link rel="stylesheet" href="Assets/style.css">
 </head>
 <body>
@@ -131,33 +107,34 @@ function render_header($active_page, $page_title) {
     <div class="header-user">
         <div class="user-details">
             <strong>Inventory Manager</strong>
-            <small><?php echo e($header_name); ?> (<?php echo e($header_user_id); ?>)</small>
+            <small><?php echo show($userName); ?> (<?php echo show($userId); ?>)</small>
         </div>
-        <a href="<?php echo e(url('profile')); ?>" class="user-avatar" title="View Profile">
+        <a href="<?php echo pageLink('profile'); ?>" class="user-avatar" title="View Profile">
             <img src="pics/user-face.png" alt="Profile">
         </a>
-        <a href="<?php echo e(url('profile')); ?>" class="profile-arrow" title="View Profile">▾</a>
+        <a href="<?php echo pageLink('profile'); ?>" class="profile-arrow" title="View Profile">▾</a>
     </div>
 </header>
 <div class="page-layout">
     <aside class="sidebar">
-        <a class="side-link <?php echo $active_page === "dashboard" ? "active" : ""; ?>" href="<?php echo e(url('dashboard')); ?>">Dashboard</a>
-        <a class="side-link <?php echo $active_page === "add-product" ? "active" : ""; ?>" href="<?php echo e(url('add-product')); ?>">Add Product</a>
-        <a class="side-link <?php echo $active_page === "manage-products" ? "active" : ""; ?>" href="<?php echo e(url('manage-products')); ?>">Manage Products</a>
-        <a class="side-link <?php echo $active_page === "stock" ? "active" : ""; ?>" href="<?php echo e(url('stock')); ?>">Stock</a>
-        <a class="side-link <?php echo $active_page === "suppliers" ? "active" : ""; ?>" href="<?php echo e(url('suppliers')); ?>">Suppliers</a>
-        <a class="side-link <?php echo $active_page === "low-stock" ? "active" : ""; ?>" href="<?php echo e(url('low-stock')); ?>">Low Stock</a>
-        <a class="side-link <?php echo $active_page === "settings" ? "active" : ""; ?>" href="<?php echo e(url('settings')); ?>">Settings</a>
+        <a class="side-link <?php echo $activePage == "dashboard" ? "active" : ""; ?>" href="<?php echo pageLink('dashboard'); ?>">Dashboard</a>
+        <a class="side-link <?php echo $activePage == "addproduct" ? "active" : ""; ?>" href="<?php echo pageLink('addproduct'); ?>">Add Product</a>
+        <a class="side-link <?php echo $activePage == "manageproducts" ? "active" : ""; ?>" href="<?php echo pageLink('manageproducts'); ?>">Manage Products</a>
+        <a class="side-link <?php echo $activePage == "stock" ? "active" : ""; ?>" href="<?php echo pageLink('stock'); ?>">Stock</a>
+        <a class="side-link <?php echo $activePage == "suppliers" ? "active" : ""; ?>" href="<?php echo pageLink('suppliers'); ?>">Suppliers</a>
+        <a class="side-link <?php echo $activePage == "lowstock" ? "active" : ""; ?>" href="<?php echo pageLink('lowstock'); ?>">Low Stock</a>
+        <a class="side-link <?php echo $activePage == "settings" ? "active" : ""; ?>" href="<?php echo pageLink('settings'); ?>">Settings</a>
         <div class="sidebar-bottom">
-            <a class="logout-link" href="<?php echo e(url('logout')); ?>">⇥ &nbsp; Log Out</a>
+            <a class="logout-link" href="<?php echo pageLink('logout'); ?>">⇥ &nbsp; Log Out</a>
         </div>
     </aside>
     <main class="main">
-        <?php show_message(); ?>
+        <?php showMessage(); ?>
     <?php
 }
 
-function render_footer() {
+// Bottom footer (only for Inventory Manager pages)
+function showFooter() {
     ?>
     </main>
 </div>
@@ -170,17 +147,4 @@ function render_footer() {
 </html>
     <?php
 }
-
-function render_view($view_name, $data = [], $active_page = "", $page_title = "CoreDesk", $use_layout = true) {
-    extract($data, EXTR_SKIP);
-
-    if ($use_layout) {
-        render_header($active_page, $page_title);
-    }
-
-    require BASE_PATH . "/views/" . $view_name . ".php";
-
-    if ($use_layout) {
-        render_footer();
-    }
-}
+?>

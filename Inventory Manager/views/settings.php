@@ -5,18 +5,18 @@
 
 <div class="box">
     <h3>Profile Information</h3>
-    <form method="post" action="<?php echo e(url('settings')); ?>">
+    <form method="post" action="<?php echo pageLink('settings'); ?>">
         <label>Inventory Manager ID:</label>
-        <input value="<?php echo e($current_user["id"]); ?>" readonly>
+        <input value="<?php echo show($current_user["id"]); ?>" readonly>
 
         <div class="two-columns">
             <div>
                 <label>Full Name:</label>
-                <input type="text" name="fullName" value="<?php echo e($current_user["name"]); ?>" required>
+                <input type="text" name="fullName" value="<?php echo show($current_user["name"]); ?>" required>
             </div>
             <div>
                 <label>Email Address:</label>
-                <input type="email" name="email" value="<?php echo e($current_user["email"]); ?>" required>
+                <input type="email" name="email" value="<?php echo show($current_user["email"]); ?>" required>
             </div>
         </div>
         <div class="buttons">
@@ -27,7 +27,7 @@
 
 <div class="box">
     <h3>Account Security</h3>
-    <form method="post" action="<?php echo e(url('settings')); ?>">
+    <form method="post" action="<?php echo pageLink('settings'); ?>">
         <label>Current Password:</label>
         <input type="password" name="currentPassword" required>
 

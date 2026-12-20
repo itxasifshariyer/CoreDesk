@@ -1,23 +1,33 @@
 <?php
-require_once BASE_PATH . "/models/ProductModel.php";
-require_once BASE_PATH . "/models/SupplierModel.php";
-require_once BASE_PATH . "/models/UserModel.php";
+require_once "models/ProductModel.php";
+require_once "models/SupplierModel.php";
+require_once "models/UserModel.php";
 
-class DashboardController {
-    public function index() {
-        require_login();
+checkLogin($conn);
 
-        $limit = User::getLowStockLimit();
-        $stats = Product::getStats($limit);
-        $suppliers = Supplier::getAll();
+$limit = getLowStockLimit($conn);
+$products = getAllProducts($conn);
+$suppliers = getAllSuppliers($conn);
 
-        render_view("dashboard", [
-            "total_products" => $stats["total_products"],
-            "total_stock" => $stats["total_stock"],
-            "low_products" => $stats["low_products"],
-            "out_products" => $stats["out_count"],
-            "supplier_count" => count($suppliers),
-            "limit" => $limit
-        ], "dashboard", "Dashboard");
+$total_products = count($products);
+$supplier_count = count($suppliers);
+$total_stock = 0;
+$out_products = 0;
+$low_products = [];
+
+foreach ($products as $product) {
+    $qty = (int)$product["quantity"];
+    $total_stock = $total_stock + $qty;
+
+    if ($qty == 0) {
+        $out_products = $out_products + 1;
+        $low_products[] = $product;
+    } elseif ($qty <= $limit) {
+        $low_products[] = $product;
     }
 }
+
+showHeader($conn, "dashboard", "Dashboard");
+require "views/dashboard.php";
+showFooter();
+?>

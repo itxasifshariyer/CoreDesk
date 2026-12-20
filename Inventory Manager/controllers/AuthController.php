@@ -1,74 +1,51 @@
 <?php
-require_once BASE_PATH . "/models/UserModel.php";
+require_once "models/UserModel.php";
 
-class AuthController {
-    public function login() {
-        if (User::getCurrent()) {
-            redirect_to("dashboard");
+// Logout
+if (isset($_GET["page"]) && $_GET["page"] == "logout") {
+    $_SESSION = [];
+    session_destroy();
+    goToPage("login");
+}
+
+// Already logged in
+if (getLoggedInUser($conn) != null) {
+    goToPage("dashboard");
+}
+
+$phpError = "";
+$selectedRole = "admin";
+$enteredId = "";
+
+// Handle Login (matches Asif's login flow)
+if (isset($_POST["login_btn"])) {
+    $selectedRole = isset($_POST["role"]) ? trim($_POST["role"]) : "admin";
+    $enteredId = isset($_POST["userid"]) ? trim($_POST["userid"]) : "";
+    $enteredPassword = isset($_POST["password"]) ? $_POST["password"] : "";
+
+    if ($enteredId == "" && $enteredPassword == "") {
+        $phpError = "Please enter both User ID and Password.";
+    } elseif ($enteredId == "") {
+        $phpError = "User ID cannot be empty.";
+    } elseif ($enteredPassword == "") {
+        $phpError = "Password cannot be empty.";
+    } elseif ($selectedRole != "inventory") {
+        $phpError = "This login is for Inventory Manager only.";
+    } else {
+        $user = findUserForLogin($conn, $enteredId, "Inventory Manager", $enteredPassword);
+
+        if ($user == null) {
+            $phpError = "User ID or Password does not match!";
+        } else {
+            $_SESSION["logged_in"] = true;
+            $_SESSION["user_id"] = $user["id"];
+            $_SESSION["user_name"] = $user["name"];
+            $_SESSION["user_role"] = $user["role"];
+
+            goToPage("dashboard");
         }
-
-        $error = "";
-        $remembered_id = $_COOKIE["remembered_user_id"] ?? "";
-        $is_remembered = $remembered_id !== "";
-
-        if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            $role = $_POST["role"] ?? "";
-            $user_id = trim($_POST["userid"] ?? "");
-            $password = $_POST["password"] ?? "";
-            $remember = isset($_POST["remember_me"]);
-
-            if ($role === "" || $user_id === "" || $password === "") {
-                $error = "Please select a role and fill in all fields.";
-            } elseif ($role !== "inventory") {
-                $error = "This login is for Inventory Manager only.";
-            } else {
-                $user = User::authenticate($user_id, "Inventory Manager", $password);
-
-                if ($user) {
-                    session_regenerate_id(true);
-                    $_SESSION["user_id"] = $user["id"];
-                    $_SESSION["user_name"] = $user["name"];
-                    $_SESSION["user_role"] = $user["role"];
-
-                    if ($remember) {
-                        set_app_cookie("remembered_user_id", $user["id"], 7);
-                    } else {
-                        clear_app_cookie("remembered_user_id");
-                    }
-
-                    set_app_cookie("last_login_time", date("Y-m-d H:i:s"), 7);
-                    redirect_to("dashboard");
-                } else {
-                    $error = "Invalid User ID or Password.";
-                }
-            }
-
-            $remembered_id = $user_id;
-            $is_remembered = $remember;
-        }
-
-        render_view("login", [
-            "error" => $error,
-            "remembered_id" => $remembered_id,
-            "is_remembered" => $is_remembered
-        ], "", "Login to CoreDesk", false);
-    }
-
-    public function logout() {
-        $_SESSION = [];
-        if (ini_get("session.use_cookies")) {
-            $params = session_get_cookie_params();
-            setcookie(
-                session_name(),
-                "",
-                time() - 42000,
-                $params["path"],
-                $params["domain"],
-                $params["secure"],
-                $params["httponly"]
-            );
-        }
-        session_destroy();
-        redirect_to("login");
     }
 }
+
+require "views/login.php";
+?>

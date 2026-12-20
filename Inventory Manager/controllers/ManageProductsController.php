@@ -1,38 +1,43 @@
 <?php
-require_once BASE_PATH . "/models/ProductModel.php";
-require_once BASE_PATH . "/models/UserModel.php";
+require_once "models/ProductModel.php";
+require_once "models/UserModel.php";
 
-class ManageProductsController {
-    public function index() {
-        require_login();
+checkLogin($conn);
 
-        if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_id"])) {
-            $deleted = Product::delete($_POST["delete_id"]);
-            if ($deleted) {
-                set_message("Product deleted successfully.");
-            } else {
-                set_message("Cannot delete this product because it is linked to existing orders or customer carts.", "error");
-            }
-            redirect_to("manage-products");
-        }
+// Delete product
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete_id"])) {
+    $deleted = deleteProduct($conn, $_POST["delete_id"]);
+    if ($deleted) {
+        setMessage("Product deleted successfully.");
+    } else {
+        setMessage("Cannot delete this product because it is used in orders or cart.", "error");
+    }
+    goToPage("manageproducts");
+}
 
-        $limit = User::getLowStockLimit();
-        $stats = Product::getStats($limit);
-        $categories = Product::getCategories();
+$limit = getLowStockLimit($conn);
+$allProducts = getAllProducts($conn);
+$categories = getAllCategories($conn);
 
-        $search = trim($_GET["search"] ?? "");
-        $category_filter = trim($_GET["category"] ?? "");
-        $filtered_products = Product::filter($search, $category_filter);
+$total_products = count($allProducts);
+$total_stock = 0;
+$low_count = 0;
 
-        render_view("manage_products", [
-            "total_products" => $stats["total_products"],
-            "total_stock" => $stats["total_stock"],
-            "low_count" => $stats["low_count"],
-            "limit" => $limit,
-            "categories" => $categories,
-            "search" => $search,
-            "category_filter" => $category_filter,
-            "filtered_products" => $filtered_products
-        ], "manage-products", "Manage Products");
+foreach ($allProducts as $product) {
+    $total_stock = $total_stock + (int)$product["quantity"];
+    if ($product["quantity"] <= $limit) {
+        $low_count = $low_count + 1;
     }
 }
+
+$search = "";
+$category_filter = "";
+if (isset($_GET["search"])) { $search = trim($_GET["search"]); }
+if (isset($_GET["category"])) { $category_filter = trim($_GET["category"]); }
+
+$filtered_products = searchProducts($conn, $search, $category_filter);
+
+showHeader($conn, "manageproducts", "Manage Products");
+require "views/manageproducts.php";
+showFooter();
+?>

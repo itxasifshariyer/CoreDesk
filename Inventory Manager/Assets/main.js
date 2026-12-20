@@ -1,12 +1,66 @@
-function togglePassword() {
-    var password = document.getElementById("password");
-    if (!password) {
-        return;
+function showFormMsg(msgId, text, inputIds) {
+    var msgEl = document.getElementById(msgId);
+    if (msgEl) {
+        msgEl.textContent = text;
+        msgEl.style.display = "block";
     }
-    if (password.type === "password") {
-        password.type = "text";
+    if (inputIds) {
+        for (var i = 0; i < inputIds.length; i++) {
+            var field = document.getElementById(inputIds[i]);
+            if (field) {
+                field.classList.add("input-error");
+            }
+        }
+    }
+}
+
+function clearFormMsg(msgId, inputIds) {
+    var msgEl = document.getElementById(msgId);
+    if (msgEl) {
+        msgEl.textContent = "";
+        msgEl.style.display = "none";
+    }
+    if (inputIds) {
+        for (var i = 0; i < inputIds.length; i++) {
+            var field = document.getElementById(inputIds[i]);
+            if (field) {
+                field.classList.remove("input-error");
+            }
+        }
+    }
+}
+
+function handleLogin(event) {
+    clearFormMsg("loginErrorMsg", ["userid", "password"]);
+
+    var enteredId = document.getElementById("userid").value.trim();
+    var enteredPassword = document.getElementById("password").value;
+
+    if (enteredId == "" && enteredPassword == "") {
+        event.preventDefault();
+        showFormMsg("loginErrorMsg", "Please enter your User ID and Password.", ["userid", "password"]);
+        return false;
+    }
+    if (enteredId == "") {
+        event.preventDefault();
+        showFormMsg("loginErrorMsg", "User ID is required.", ["userid"]);
+        return false;
+    }
+    if (enteredPassword == "") {
+        event.preventDefault();
+        showFormMsg("loginErrorMsg", "Password is required.", ["password"]);
+        return false;
+    }
+
+    return true;
+}
+
+function togglePassword() {
+    var passwordInput = document.getElementById("password");
+    if (passwordInput.type == "password") {
+        passwordInput.type = "text";
     } else {
-        password.type = "password";
+        passwordInput.type = "password";
     }
 }
 

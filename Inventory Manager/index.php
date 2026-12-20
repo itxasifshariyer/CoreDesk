@@ -1,69 +1,40 @@
 <?php
-require_once __DIR__ . "/db.php";
+require_once "db.php";
 
-$page = $_GET["page"] ?? "";
-
-if ($page === "") {
-    $page = get_current_user_data() ? "dashboard" : "login";
+$page = "";
+if (isset($_GET["page"])) {
+    $page = $_GET["page"];
 }
 
-switch ($page) {
-    case "login":
-        require_once BASE_PATH . "/Controllers/AuthController.php";
-        (new AuthController())->login();
-        break;
-
-    case "logout":
-        require_once BASE_PATH . "/Controllers/AuthController.php";
-        (new AuthController())->logout();
-        break;
-
-    case "dashboard":
-        require_once BASE_PATH . "/Controllers/DashboardController.php";
-        (new DashboardController())->index();
-        break;
-
-    case "add-product":
-        require_once BASE_PATH . "/Controllers/AddProductController.php";
-        (new AddProductController())->index();
-        break;
-
-    case "manage-products":
-        require_once BASE_PATH . "/Controllers/ManageProductsController.php";
-        (new ManageProductsController())->index();
-        break;
-
-    case "edit-product":
-        require_once BASE_PATH . "/Controllers/EditProductController.php";
-        (new EditProductController())->index();
-        break;
-
-    case "stock":
-        require_once BASE_PATH . "/Controllers/StockController.php";
-        (new StockController())->index();
-        break;
-
-    case "low-stock":
-        require_once BASE_PATH . "/Controllers/LowStockController.php";
-        (new LowStockController())->index();
-        break;
-
-    case "suppliers":
-        require_once BASE_PATH . "/Controllers/SuppliersController.php";
-        (new SuppliersController())->index();
-        break;
-
-    case "settings":
-        require_once BASE_PATH . "/Controllers/SettingsController.php";
-        (new SettingsController())->index();
-        break;
-
-    case "profile":
-        require_once BASE_PATH . "/Controllers/ProfileController.php";
-        (new ProfileController())->index();
-        break;
-
-    default:
-        redirect_to(get_current_user_data() ? "dashboard" : "login");
-        break;
+if ($page == "") {
+    if (getLoggedInUser($conn) != null) {
+        $page = "dashboard";
+    } else {
+        $page = "login";
+    }
 }
+
+if ($page == "login" || $page == "logout") {
+    require_once "Controllers/AuthController.php";
+} elseif ($page == "dashboard") {
+    require_once "Controllers/DashboardController.php";
+} elseif ($page == "addproduct") {
+    require_once "Controllers/AddProductController.php";
+} elseif ($page == "manageproducts") {
+    require_once "Controllers/ManageProductsController.php";
+} elseif ($page == "editproduct") {
+    require_once "Controllers/EditProductController.php";
+} elseif ($page == "stock") {
+    require_once "Controllers/StockController.php";
+} elseif ($page == "lowstock") {
+    require_once "Controllers/LowStockController.php";
+} elseif ($page == "suppliers") {
+    require_once "Controllers/SuppliersController.php";
+} elseif ($page == "settings") {
+    require_once "Controllers/SettingsController.php";
+} elseif ($page == "profile") {
+    require_once "Controllers/ProfileController.php";
+} else {
+    goToPage("login");
+}
+?>

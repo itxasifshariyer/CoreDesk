@@ -6,10 +6,10 @@
 <div class="box">
     <h3>Add New Supplier</h3>
     <?php foreach ($errors as $error): ?>
-        <p class="error"><?php echo e($error); ?></p>
+        <p class="error"><?php echo show($error); ?></p>
     <?php endforeach; ?>
 
-    <form method="post" action="<?php echo e(url('suppliers')); ?>">
+    <form method="post" action="<?php echo pageLink('suppliers'); ?>">
         <div class="two-columns">
             <div>
                 <label>Supplier Name:</label>
@@ -53,14 +53,14 @@
             </tr>
             <?php foreach ($suppliers as $supplier): ?>
                 <tr>
-                    <td><?php echo e($supplier["id"]); ?></td>
-                    <td><?php echo e($supplier["name"]); ?></td>
-                    <td><?php echo e($supplier["person"]); ?></td>
-                    <td><?php echo e($supplier["phone"]); ?></td>
-                    <td><?php echo e($supplier["email"]); ?></td>
+                    <td><?php echo show($supplier["id"]); ?></td>
+                    <td><?php echo show($supplier["name"]); ?></td>
+                    <td><?php echo show($supplier["person"]); ?></td>
+                    <td><?php echo show($supplier["phone"]); ?></td>
+                    <td><?php echo show($supplier["email"]); ?></td>
                     <td>
-                        <form method="post" action="<?php echo e(url('suppliers')); ?>" onsubmit="return confirmDelete('Delete this supplier?');">
-                            <input type="hidden" name="delete_id" value="<?php echo e($supplier["id"]); ?>">
+                        <form method="post" action="<?php echo pageLink('suppliers'); ?>" onsubmit="return confirmDeletshow('Delete this supplier?');">
+                            <input type="hidden" name="delete_id" value="<?php echo show($supplier["id"]); ?>">
                             <button type="submit" class="danger small">Delete</button>
                         </form>
                     </td>

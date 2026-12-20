@@ -1,69 +1,56 @@
 <?php
-class User {
-    public static function getAll() {
-        $stmt = db()->query("SELECT id, name, username, COALESCE(email, '') AS email, COALESCE(phone, '') AS phone, role, password, status FROM users ORDER BY id ASC");
-        return $stmt->fetchAll();
+// Check login user ID, role and password
+function findUserForLogin($conn, $userId, $role, $password) {
+    $userId = mysqli_real_escape_string($conn, $userId);
+    $role = mysqli_real_escape_string($conn, $role);
+
+    $sql = "SELECT * FROM users WHERE UPPER(id) = UPPER('$userId') AND role = '$role'";
+    $result = mysqli_query($conn, $sql);
+    $user = mysqli_fetch_assoc($result);
+
+    if ($user && !empty($user["password"]) && password_verify($password, $user["password"])) {
+        return $user;
     }
-
-    public static function getCurrent() {
-        return get_current_user_data();
-    }
-
-    public static function authenticate($user_id, $role, $password) {
-        $stmt = db()->prepare(
-            "SELECT id, name, username, COALESCE(email, '') AS email, role, password, status
-             FROM users
-             WHERE UPPER(id) = UPPER(:id) AND role = :role
-             LIMIT 1"
-        );
-        $stmt->execute([
-            ":id" => $user_id,
-            ":role" => $role
-        ]);
-        $user = $stmt->fetch();
-
-        if ($user && !empty($user["password"]) && password_verify($password, $user["password"])) {
-            return $user;
-        }
-
-        return null;
-    }
-
-    public static function updateProfile($user_id, $name, $email) {
-        $stmt = db()->prepare("UPDATE users SET name = :name, email = :email WHERE id = :id");
-        return $stmt->execute([
-            ":id" => $user_id,
-            ":name" => $name,
-            ":email" => $email
-        ]);
-    }
-
-    public static function changePassword($user_id, $new_password) {
-        $hash = password_hash($new_password, PASSWORD_DEFAULT);
-        $stmt = db()->prepare("UPDATE users SET password = :password WHERE id = :id");
-        return $stmt->execute([
-            ":id" => $user_id,
-            ":password" => $hash
-        ]);
-    }
-
-    public static function getLowStockLimit() {
-        $stmt = db()->prepare("SELECT setting_value FROM settings WHERE setting_key = 'low_stock_limit' LIMIT 1");
-        $stmt->execute();
-        $row = $stmt->fetch();
-        return $row ? (int)$row["setting_value"] : 5;
-    }
-
-    public static function saveLowStockLimit($limit) {
-        $stmt = db()->prepare(
-            "INSERT INTO settings (setting_key, setting_value)
-             VALUES ('low_stock_limit', :value)
-             ON DUPLICATE KEY UPDATE setting_value = :value_update"
-        );
-        $val = (string)(int)$limit;
-        return $stmt->execute([
-            ":value" => $val,
-            ":value_update" => $val
-        ]);
-    }
+    return null;
 }
+
+// Update name and email
+function updateUserProfile($conn, $userId, $name, $email) {
+    $userId = mysqli_real_escape_string($conn, $userId);
+    $name = mysqli_real_escape_string($conn, $name);
+    $email = mysqli_real_escape_string($conn, $email);
+
+    $sql = "UPDATE users SET name = '$name', email = '$email' WHERE id = '$userId'";
+    return mysqli_query($conn, $sql);
+}
+
+// Change password
+function changeUserPassword($conn, $userId, $newPassword) {
+    $userId = mysqli_real_escape_string($conn, $userId);
+    $hashed = password_hash($newPassword, PASSWORD_DEFAULT);
+
+    $sql = "UPDATE users SET password = '$hashed' WHERE id = '$userId'";
+    return mysqli_query($conn, $sql);
+}
+
+// Get low stock limit from settings table
+function getLowStockLimit($conn) {
+    $sql = "SELECT setting_value FROM settings WHERE setting_key = 'low_stock_limit'";
+    $result = mysqli_query($conn, $sql);
+    $row = mysqli_fetch_assoc($result);
+
+    if ($row) {
+        return (int)$row["setting_value"];
+    }
+    return 5;
+}
+
+// Save low stock limit
+function saveLowStockLimit($conn, $limit) {
+    $limit = (int)$limit;
+    $sql = "INSERT INTO settings (setting_key, setting_value)
+            VALUES ('low_stock_limit', '$limit')
+            ON DUPLICATE KEY UPDATE setting_value = '$limit'";
+    return mysqli_query($conn, $sql);
+}
+?>

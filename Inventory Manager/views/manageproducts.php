@@ -14,22 +14,22 @@
 <div class="content-card">
     <div class="card-title-row">
         <h3>Product List</h3>
-        <a href="<?php echo e(url('add-product')); ?>" class="outline-link">+ Add New Product</a>
+        <a href="<?php echo pageLink('addproduct'); ?>" class="outline-link">+ Add New Product</a>
     </div>
 
     <form method="get" action="index.php" class="search-row">
-        <input type="hidden" name="page" value="manage-products">
-        <input type="text" name="search" placeholder="Search by ID, product name or brand..." value="<?php echo e($search); ?>">
+        <input type="hidden" name="page" value="manageproducts">
+        <input type="text" name="search" placeholder="Search by ID, product name or brand..." value="<?php echo show($search); ?>">
         <select name="category">
             <option value="">All Categories</option>
             <?php foreach ($categories as $one_category): ?>
-                <option value="<?php echo e($one_category); ?>" <?php echo $category_filter === $one_category ? "selected" : ""; ?>>
-                    <?php echo e($one_category); ?>
+                <option value="<?php echo show($one_category); ?>" <?php echo $category_filter === $one_category ? "selected" : ""; ?>>
+                    <?php echo show($one_category); ?>
                 </option>
             <?php endforeach; ?>
         </select>
         <button type="submit">Search</button>
-        <a href="<?php echo e(url('manage-products')); ?>" class="outline-link">Reset</a>
+        <a href="<?php echo pageLink('manageproducts'); ?>" class="outline-link">Reset</a>
     </form>
 
     <div class="table-area">
@@ -46,19 +46,19 @@
             </tr>
             <?php if (count($filtered_products) > 0): ?>
                 <?php foreach ($filtered_products as $product): ?>
-                    <?php $status = product_status($product["quantity"], $limit); ?>
+                    <?php $status = getStockStatus($product["quantity"], $limit); ?>
                     <tr>
-                        <td><?php echo e($product["id"]); ?></td>
-                        <td><?php echo e($product["name"]); ?></td>
-                        <td><?php echo e($product["brand"]); ?></td>
-                        <td><?php echo e($product["category"]); ?></td>
+                        <td><?php echo show($product["id"]); ?></td>
+                        <td><?php echo show($product["name"]); ?></td>
+                        <td><?php echo show($product["brand"]); ?></td>
+                        <td><?php echo show($product["category"]); ?></td>
                         <td>Tk <?php echo number_format((float)$product["price"], 2); ?></td>
                         <td><?php echo (int)$product["quantity"]; ?></td>
-                        <td class="<?php echo $status === "In Stock" ? "good" : "low"; ?>"><?php echo e($status); ?></td>
+                        <td class="<?php echo $status === "In Stock" ? "good" : "low"; ?>"><?php echo show($status); ?></td>
                         <td>
-                            <a class="outline-link" href="<?php echo e(url('edit-product', ['id' => $product['id']])); ?>">Edit</a>
-                            <form method="post" action="<?php echo e(url('manage-products')); ?>" style="display:inline;" onsubmit="return confirmDelete('Delete this product?');">
-                                <input type="hidden" name="delete_id" value="<?php echo e($product["id"]); ?>">
+                            <a class="outline-link" href="<?php echo pageLink('editproduct', $product['id']); ?>">Edit</a>
+                            <form method="post" action="<?php echo pageLink('manageproducts'); ?>" style="display:inline;" onsubmit="return confirmDeletshow('Delete this product?');">
+                                <input type="hidden" name="delete_id" value="<?php echo show($product["id"]); ?>">
                                 <button type="submit" class="danger small">Delete</button>
                             </form>
                         </td>

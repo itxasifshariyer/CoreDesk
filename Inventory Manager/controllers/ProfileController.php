@@ -1,34 +1,32 @@
 <?php
-require_once BASE_PATH . "/models/UserModel.php";
+require_once "models/UserModel.php";
 
-class ProfileController {
-    public function index() {
-        require_login();
+checkLogin($conn);
 
-        $current_user = User::getCurrent();
+$current_user = getLoggedInUser($conn);
 
-        if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            $name = trim($_POST["fullName"] ?? "");
-            $email = trim($_POST["email"] ?? "");
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = trim($_POST["fullName"]);
+    $email = trim($_POST["email"]);
 
-            if ($name === "" || $email === "") {
-                set_message("Please fill in your name and email.", "error");
-            } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                set_message("Enter a valid email address.", "error");
-            } else {
-                if (User::updateProfile($current_user["id"], $name, $email)) {
-                    set_message("Profile updated successfully.");
-                } else {
-                    set_message("Could not update profile.", "error");
-                }
-            }
-            redirect_to("profile");
+    if ($name == "" || $email == "") {
+        setMessage("Please fill in your name and email.", "error");
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        setMessage("Enter a valid email address.", "error");
+    } else {
+        if (updateUserProfile($conn, $current_user["id"], $name, $email)) {
+            $_SESSION["user_name"] = $name;
+            setMessage("Profile updated successfully.");
+        } else {
+            setMessage("Could not update profile.", "error");
         }
-
-        $current_user = User::getCurrent();
-
-        render_view("profile", [
-            "current_user" => $current_user
-        ], "", "Inventory Manager Profile");
     }
+    goToPage("profile");
 }
+
+$current_user = getLoggedInUser($conn);
+
+showHeader($conn, "", "Inventory Manager Profile");
+require "views/profile.php";
+showFooter();
+?>

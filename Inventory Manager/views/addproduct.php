@@ -7,18 +7,18 @@
     <h3>Product Information</h3>
 
     <?php foreach ($errors as $error): ?>
-        <p class="error"><?php echo e($error); ?></p>
+        <p class="error"><?php echo show($error); ?></p>
     <?php endforeach; ?>
 
-    <form method="post" action="<?php echo e(url('add-product')); ?>">
+    <form method="post" action="<?php echo pageLink('addproduct'); ?>">
         <div class="two-columns">
             <div>
                 <label>Product Name:</label>
-                <input type="text" name="productName" value="<?php echo e($name); ?>" required>
+                <input type="text" name="productName" value="<?php echo show($name); ?>" required>
             </div>
             <div>
                 <label>Brand:</label>
-                <input type="text" name="brand" value="<?php echo e($brand); ?>" required>
+                <input type="text" name="brand" value="<?php echo show($brand); ?>" required>
             </div>
         </div>
 
@@ -28,8 +28,8 @@
                 <select name="category" required>
                     <option value="">Select Category</option>
                     <?php foreach ($categories as $one_category): ?>
-                        <option value="<?php echo e($one_category); ?>" <?php echo $category === $one_category ? "selected" : ""; ?>>
-                            <?php echo e($one_category); ?>
+                        <option value="<?php echo show($one_category); ?>" <?php echo $category === $one_category ? "selected" : ""; ?>>
+                            <?php echo show($one_category); ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -39,8 +39,8 @@
                 <select name="supplier" required>
                     <option value="">Select Supplier</option>
                     <?php foreach ($suppliers as $one_supplier): ?>
-                        <option value="<?php echo e($one_supplier["name"]); ?>" <?php echo $supplier === $one_supplier["name"] ? "selected" : ""; ?>>
-                            <?php echo e($one_supplier["name"]); ?>
+                        <option value="<?php echo show($one_supplier["name"]); ?>" <?php echo $supplier === $one_supplier["name"] ? "selected" : ""; ?>>
+                            <?php echo show($one_supplier["name"]); ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -50,20 +50,20 @@
         <div class="two-columns">
             <div>
                 <label>Price (Tk):</label>
-                <input type="number" name="price" min="0.01" step="0.01" value="<?php echo e($price); ?>" required>
+                <input type="number" name="price" min="0.01" step="0.01" value="<?php echo show($price); ?>" required>
             </div>
             <div>
                 <label>Quantity:</label>
-                <input type="number" name="quantity" min="0" step="1" value="<?php echo e($quantity); ?>" required>
+                <input type="number" name="quantity" min="0" step="1" value="<?php echo show($quantity); ?>" required>
             </div>
         </div>
 
         <label>Description:</label>
-        <textarea name="description"><?php echo e($description); ?></textarea>
+        <textarea name="description"><?php echo show($description); ?></textarea>
 
         <div class="buttons">
             <button type="submit">Add Product</button>
-            <a href="<?php echo e(url('manage-products')); ?>" class="outline-link">Cancel</a>
+            <a href="<?php echo pageLink('manageproducts'); ?>" class="outline-link">Cancel</a>
         </div>
     </form>
 </div>

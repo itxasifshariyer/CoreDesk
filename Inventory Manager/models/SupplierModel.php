@@ -1,55 +1,54 @@
 <?php
-class Supplier {
-    public static function getAll() {
-        $sql = "SELECT
-                    id,
-                    name,
-                    COALESCE(contact_person, '') AS person,
-                    COALESCE(phone, '') AS phone,
-                    COALESCE(email, '') AS email,
-                    COALESCE(address, '') AS address
-                FROM suppliers
-                ORDER BY id ASC";
-        $stmt = db()->query($sql);
-        return $stmt->fetchAll();
-    }
+// Get all suppliers
+function getAllSuppliers($conn) {
+    $list = [];
+    $sql = "SELECT id, name, contact_person AS person, phone, email, address
+            FROM suppliers
+            ORDER BY id ASC";
+    $result = mysqli_query($conn, $sql);
 
-    public static function existsByName($name) {
-        $stmt = db()->prepare("SELECT id FROM suppliers WHERE name = :name LIMIT 1");
-        $stmt->execute([":name" => $name]);
-        return (bool)$stmt->fetch();
+    while ($row = mysqli_fetch_assoc($result)) {
+        $list[] = $row;
     }
-
-    public static function add($data) {
-        $stmt = db()->prepare(
-            "INSERT INTO suppliers (name, contact_person, phone, email, address)
-             VALUES (:name, :contact_person, :phone, :email, :address)"
-        );
-        return $stmt->execute([
-            ":name" => $data["name"],
-            ":contact_person" => $data["person"],
-            ":phone" => $data["phone"],
-            ":email" => $data["email"],
-            ":address" => $data["address"]
-        ]);
-    }
-
-    public static function hasProducts($id) {
-        $stmt = db()->prepare("SELECT COUNT(*) FROM products WHERE supplier_id = :id");
-        $stmt->execute([":id" => (int)$id]);
-        return (int)$stmt->fetchColumn() > 0;
-    }
-
-    public static function delete($id) {
-        if (self::hasProducts($id)) {
-            return false;
-        }
-
-        try {
-            $stmt = db()->prepare("DELETE FROM suppliers WHERE id = :id");
-            return $stmt->execute([":id" => (int)$id]);
-        } catch (PDOException $e) {
-            return false;
-        }
-    }
+    return $list;
 }
+
+// Check if supplier name exists
+function supplierExists($conn, $name) {
+    $name = mysqli_real_escape_string($conn, $name);
+    $sql = "SELECT id FROM suppliers WHERE name = '$name'";
+    $result = mysqli_query($conn, $sql);
+    $row = mysqli_fetch_assoc($result);
+
+    if ($row) {
+        return true;
+    }
+    return false;
+}
+
+// Add new supplier
+function addSupplier($conn, $name, $person, $phone, $email, $address) {
+    $name = mysqli_real_escape_string($conn, $name);
+    $person = mysqli_real_escape_string($conn, $person);
+    $phone = mysqli_real_escape_string($conn, $phone);
+    $email = mysqli_real_escape_string($conn, $email);
+    $address = mysqli_real_escape_string($conn, $address);
+
+    $sql = "INSERT INTO suppliers (name, contact_person, phone, email, address)
+            VALUES ('$name', '$person', '$phone', '$email', '$address')";
+    return mysqli_query($conn, $sql);
+}
+
+// Delete supplier (only if no products use it)
+function deleteSupplier($conn, $id) {
+    $id = (int)$id;
+
+    $check = mysqli_query($conn, "SELECT COUNT(*) AS total FROM products WHERE supplier_id = $id");
+    $row = mysqli_fetch_assoc($check);
+    if ($row["total"] > 0) {
+        return false;
+    }
+
+    return mysqli_query($conn, "DELETE FROM suppliers WHERE id = $id");
+}
+?>
