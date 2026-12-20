@@ -1,5 +1,5 @@
 <?php
-require_once "models/UserModel.php";
+require_once "models/ProfileModel.php";
 
 checkLogin($conn);
 
@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         setMessage("Enter a valid email address.", "error");
     } else {
-        if (updateUserProfile($conn, $current_user["id"], $name, $email)) {
+        if (saveProfileInfo($conn, $current_user["id"], $name, $email)) {
             $_SESSION["user_name"] = $name;
             setMessage("Profile updated successfully.");
         } else {

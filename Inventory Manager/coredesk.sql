@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 20, 2026 at 06:15 PM
+-- Generation Time: Dec 20, 2026 at 09:23 PM
 -- Server version: 10.11.20-MariaDB
 -- PHP Version: 8.3.38
 
@@ -94,7 +94,35 @@ INSERT INTO `customers` (`id`, `user_id`, `name`, `email`, `phone`, `address`) V
 (3, NULL, 'Nusrat Jahan', 'nusrat@example.com', NULL, NULL),
 (4, NULL, 'Tanvir Islam', 'tanvir@example.com', NULL, NULL),
 (5, NULL, 'Farhana Akter', 'farhana@example.com', NULL, NULL),
-(6, NULL, 'Sakib Hossain', 'sakib@example.com', NULL, NULL);
+(6, NULL, 'Sakib Hossain', 'sakib@example.com', NULL, NULL),
+(7, NULL, 'Arif Hossain', 'arif.h@example.com', '01711-223344', NULL),
+(8, NULL, 'TechNova Solutions', 'orders@technova.bd', '01913-445566', NULL),
+(9, NULL, 'Mehedi Hasan', 'mehedi.h@example.com', '01614-556677', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `employees`
+--
+
+CREATE TABLE `employees` (
+  `id` int(11) NOT NULL,
+  `emp_code` varchar(20) NOT NULL,
+  `full_name` varchar(100) NOT NULL,
+  `position` varchar(50) NOT NULL,
+  `status` enum('Active','On Leave','Inactive') DEFAULT 'Active',
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `employees`
+--
+
+INSERT INTO `employees` (`id`, `emp_code`, `full_name`, `position`, `status`, `created_at`) VALUES
+(1, 'EMP101', 'Rahim Ahmed', 'Senior Technician', 'Active', '2026-12-20 10:03:56'),
+(2, 'EMP102', 'Nusrat Jahan', 'Sales Manager', 'Active', '2026-12-20 10:03:56'),
+(3, 'EMP103', 'Tanvir Hasan', 'Inventory Specialist', 'On Leave', '2026-12-20 10:03:56'),
+(4, 'EMP104', 'Karim Ullah', 'Junior Technician', 'Inactive', '2026-12-20 10:03:56');
 
 -- --------------------------------------------------------
 
@@ -200,27 +228,49 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `name`, `brand`, `category_id`, `supplier_id`, `description`, `price`, `stock`, `status`) VALUES
-(101, 'Wireless Mouse', NULL, 1, 3, NULL, 850.00, 25, 'Active'),
-(102, 'Mechanical Keyboard', NULL, 1, 3, NULL, 2500.00, 15, 'Active'),
+(101, 'Wireless Mouse', 'Logitech', 1, 3, '', 850.00, 6, 'Active'),
+(102, 'Mechanical Keyboard', 'Monka', 1, 3, '', 2500.00, 15, 'Active'),
 (103, 'USB Flash Drive 64GB', NULL, 2, 1, NULL, 750.00, 30, 'Active'),
 (104, 'Gaming Headphone', NULL, 3, 3, NULL, 1800.00, 12, 'Active'),
-(105, 'SSD 256GB', NULL, 2, 1, NULL, 2800.00, 20, 'Active'),
+(105, 'SSD 256GB', 'Samsung', 2, 1, '', 2800.00, 20, 'Active'),
 (106, 'Webcam HD 1080p', NULL, 1, 3, NULL, 2200.00, 8, 'Active'),
-(107, 'AMD Ryzen 5 5600', NULL, 4, 2, NULL, 12500.00, 10, 'Active'),
 (108, 'Intel Core i5 12400F', NULL, 4, 2, NULL, 16500.00, 8, 'Active'),
-(109, 'MSI B550 Motherboard', NULL, 5, 2, NULL, 11500.00, 6, 'Active'),
-(110, 'Corsair 16GB DDR4 RAM', NULL, 6, 2, NULL, 4200.00, 20, 'Active'),
 (111, 'Samsung 24 Inch Monitor', NULL, 7, 1, NULL, 14500.00, 7, 'Active'),
 (112, 'RTX 4060 Graphics Card', NULL, 8, 2, NULL, 38000.00, 4, 'Active'),
 (113, 'Corsair 650W PSU', NULL, 9, 2, NULL, 6500.00, 9, 'Active'),
 (114, 'Gaming PC Casing', NULL, 10, 3, NULL, 3500.00, 12, 'Active'),
-(115, 'NVMe SSD 1TB', NULL, 2, 1, NULL, 8500.00, 10, 'Active'),
-(116, 'NVIDIA RTX 4070 12GB', 'ASUS', 8, 4, '', 72000.00, 3, 'Active'),
 (117, 'Ryzen 7 7800X3D', 'AMD', 4, 4, '', 46500.00, 16, 'Active'),
-(119, '990 Pro 2TB NVMe SSD', 'Samsung', 2, 4, '', 21000.00, 21, 'Active'),
-(120, 'MAG B650 Tomahawk WiFi', 'MSI', 5, 5, '', 28500.00, 9, 'Active'),
-(121, 'RM850e 850W 80+ Gold', 'Corsair', 9, 5, '', 15500.00, 0, 'Active'),
+(119, '990 Pro 2TB NVMe SSD', 'Samsung', 2, 4, '', 21000.00, 0, 'Active'),
 (122, 'NVIDIA RTX 3060 12GB', 'MSI', 8, 5, '', 56000.00, 12, 'Active');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sales`
+--
+
+CREATE TABLE `sales` (
+  `id` int(11) NOT NULL,
+  `order_code` varchar(20) NOT NULL,
+  `sale_date` date NOT NULL,
+  `customer_name` varchar(100) NOT NULL,
+  `product_name` varchar(120) NOT NULL,
+  `category` varchar(50) NOT NULL,
+  `qty` int(11) NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `status` enum('Paid','Pending','Refunded') DEFAULT 'Paid',
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `sales`
+--
+
+INSERT INTO `sales` (`id`, `order_code`, `sale_date`, `customer_name`, `product_name`, `category`, `qty`, `amount`, `status`, `created_at`) VALUES
+(1, 'ORD1001', '2026-11-18', 'Arif Hossain', 'NVIDIA RTX 4070 GPU', 'Graphics Card', 1, 72000.00, 'Paid', '2026-12-20 10:03:56'),
+(2, 'ORD1002', '2026-11-18', 'Farhana Akter', 'DDR5 32GB RAM Kit', 'Memory', 2, 28000.00, 'Paid', '2026-12-20 10:03:56'),
+(3, 'ORD1003', '2026-11-19', 'Sabbir Rahman', 'AMD Ryzen 7 7800X3D', 'Processor', 1, 46500.00, 'Pending', '2026-12-20 10:03:56'),
+(4, 'ORD1004', '2026-11-19', 'Mehedi Hasan', 'Samsung 990 Pro 2TB SSD', 'Storage', 1, 21000.00, 'Refunded', '2026-12-20 10:03:56');
 
 -- --------------------------------------------------------
 
@@ -239,7 +289,34 @@ CREATE TABLE `settings` (
 --
 
 INSERT INTO `settings` (`setting_key`, `setting_value`, `updated_at`) VALUES
-('low_stock_limit', '5', '2026-12-20 14:30:10');
+('low_stock_limit', '10', '2026-12-20 20:12:08');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `shop_settings`
+--
+
+CREATE TABLE `shop_settings` (
+  `id` int(11) NOT NULL DEFAULT 1,
+  `shop_name` varchar(120) NOT NULL,
+  `shop_email` varchar(100) NOT NULL,
+  `shop_phone` varchar(30) NOT NULL,
+  `shop_address` varchar(200) NOT NULL,
+  `shop_currency` varchar(10) NOT NULL DEFAULT 'Tk',
+  `shop_tax` decimal(5,2) NOT NULL DEFAULT 5.00,
+  `low_stock_limit` int(11) NOT NULL DEFAULT 5,
+  `warranty_period` int(11) NOT NULL DEFAULT 12,
+  `low_stock_alert` tinyint(1) DEFAULT 1,
+  `auto_invoice` tinyint(1) DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `shop_settings`
+--
+
+INSERT INTO `shop_settings` (`id`, `shop_name`, `shop_email`, `shop_phone`, `shop_address`, `shop_currency`, `shop_tax`, `low_stock_limit`, `warranty_period`, `low_stock_alert`, `auto_invoice`) VALUES
+(1, 'CoreDesk Computer Shop', 'support@coredesk.com', '+880 1700-000000', 'IDB Bhaban, Agargaon, Dhaka', 'Tk', 5.00, 5, 12, 1, 1);
 
 -- --------------------------------------------------------
 
@@ -261,11 +338,11 @@ CREATE TABLE `suppliers` (
 --
 
 INSERT INTO `suppliers` (`id`, `name`, `contact_person`, `email`, `phone`, `address`) VALUES
-(1, 'Demo Computer Supplier', NULL, NULL, NULL, 'Dhaka'),
-(2, 'Demo Technology Supplier', NULL, NULL, NULL, 'Dhaka'),
-(3, 'Demo Accessories Supplier', NULL, NULL, NULL, 'Dhaka'),
-(4, 'Tech Source Ltd.', 'Rahim Uddin', 'info@techsource.com', '01700000001', 'Dhaka'),
-(5, 'Digital Parts BD', 'Karim Hasan', 'sales@digitalparts.com', '01800000002', 'Dhaka');
+(1, 'Star Tech', 'Rahim Hasan', 'rahim@startech.com', '01711223344', 'Dhaka'),
+(2, 'Ryans Computer', 'Kabir Rahman', 'kabir@ryanscomputer.com', '01922113434', 'Dhaka'),
+(3, 'PC Builder Bangladesh', 'Sakib Ahmed', 'sakib@pcb.com', '01722114433', 'Dhaka'),
+(4, 'Tech Source Ltd.', 'Fahim Uddin', 'fahim@techsource.com', '01799887766', 'Dhaka'),
+(5, 'Digital Parts BD', 'Mahin Hasan', 'mahin@digitalparts.com', '01877665544', 'Dhaka');
 
 -- --------------------------------------------------------
 
@@ -291,7 +368,7 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id`, `name`, `username`, `email`, `phone`, `password`, `role`, `status`) VALUES
 ('ADMIN101', 'Admin', 'admin', NULL, NULL, NULL, 'Admin', 'Active'),
 ('CUST101', 'Rahim Ahmed', 'rahim', NULL, NULL, NULL, 'Customer', 'Active'),
-('INV101', 'Anik Ahmed', 'inventory', 'inventory@coredesk.com', NULL, '$2y$12$L.PVM/g/.gBLscq.QiExs.EJS0iqY.e/o6DkRVzC2pjUQVVrFr/jW', 'Inventory Manager', 'Active'),
+('INV101', 'Anik Ahmed', 'inventory', 'anikahmed@coredesk.com', NULL, '$2y$12$L.PVM/g/.gBLscq.QiExs.EJS0iqY.e/o6DkRVzC2pjUQVVrFr/jW', 'Inventory Manager', 'Active'),
 ('SALES101', 'Sales Man', 'salesman', NULL, NULL, NULL, 'Salesperson', 'Active');
 
 --
@@ -319,6 +396,13 @@ ALTER TABLE `categories`
 ALTER TABLE `customers`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `user_id` (`user_id`);
+
+--
+-- Indexes for table `employees`
+--
+ALTER TABLE `employees`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `emp_code` (`emp_code`);
 
 --
 -- Indexes for table `invoices`
@@ -353,10 +437,23 @@ ALTER TABLE `products`
   ADD KEY `supplier_id` (`supplier_id`);
 
 --
+-- Indexes for table `sales`
+--
+ALTER TABLE `sales`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `order_code` (`order_code`);
+
+--
 -- Indexes for table `settings`
 --
 ALTER TABLE `settings`
   ADD PRIMARY KEY (`setting_key`);
+
+--
+-- Indexes for table `shop_settings`
+--
+ALTER TABLE `shop_settings`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `suppliers`
@@ -392,7 +489,13 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT for table `customers`
 --
 ALTER TABLE `customers`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `employees`
+--
+ALTER TABLE `employees`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `invoices`
@@ -417,6 +520,12 @@ ALTER TABLE `order_items`
 --
 ALTER TABLE `products`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=123;
+
+--
+-- AUTO_INCREMENT for table `sales`
+--
+ALTER TABLE `sales`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `suppliers`

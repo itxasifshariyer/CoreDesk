@@ -1,19 +1,17 @@
 <?php
 session_start();
 
-// Database connection (XAMPP localhost)
+// db connection
 $conn = mysqli_connect("localhost", "root", "", "coredesk");
 
 if (!$conn) {
     die("Database connection failed.");
 }
 
-// Show text safely in HTML
 function show($text) {
     return htmlspecialchars((string)$text);
 }
 
-// Make page link
 function pageLink($page, $id = "") {
     if ($id != "") {
         return "index.php?page=" . $page . "&id=" . $id;
@@ -21,13 +19,11 @@ function pageLink($page, $id = "") {
     return "index.php?page=" . $page;
 }
 
-// Go to another page
 function goToPage($page) {
     header("Location: index.php?page=" . $page);
     exit;
 }
 
-// Flash message stored in session
 function setMessage($text, $type = "success") {
     $_SESSION["message"] = $text;
     $_SESSION["message_type"] = $type;
@@ -45,7 +41,6 @@ function showMessage() {
     }
 }
 
-// Get current logged in user from database
 function getLoggedInUser($conn) {
     if (!isset($_SESSION["user_id"])) {
         return null;
@@ -62,14 +57,12 @@ function getLoggedInUser($conn) {
     return null;
 }
 
-// Send user to login page if not logged in
 function checkLogin($conn) {
     if (getLoggedInUser($conn) == null) {
         goToPage("login");
     }
 }
 
-// Stock status text
 function getStockStatus($qty, $limit) {
     if ($qty == 0) {
         return "Out of Stock";
@@ -80,7 +73,6 @@ function getStockStatus($qty, $limit) {
     return "In Stock";
 }
 
-// Top header and sidebar menu
 function showHeader($conn, $activePage, $pageTitle) {
     $user = getLoggedInUser($conn);
     $userName = $user ? $user["name"] : "Inventory Manager";
@@ -133,7 +125,7 @@ function showHeader($conn, $activePage, $pageTitle) {
     <?php
 }
 
-// Bottom footer (only for Inventory Manager pages)
+// footer
 function showFooter() {
     ?>
     </main>

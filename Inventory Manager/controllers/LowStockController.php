@@ -1,6 +1,5 @@
 <?php
-require_once "models/ProductModel.php";
-require_once "models/UserModel.php";
+require_once "models/LowStockModel.php";
 
 checkLogin($conn);
 
@@ -10,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($new_limit == "" || !ctype_digit($new_limit)) {
         setMessage("Enter a valid stock alert number.", "error");
     } else {
-        if (saveLowStockLimit($conn, $new_limit)) {
+        if (updateStockLimit($conn, $new_limit)) {
             setMessage("Stock alert limit updated successfully.");
         } else {
             setMessage("Could not save the stock alert limit.", "error");
@@ -19,8 +18,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     goToPage("lowstock");
 }
 
-$limit = getLowStockLimit($conn);
-$low_products = getLowStockProducts($conn, $limit);
+$limit = getCurrentStockLimit($conn);
+$low_products = getProductsLowInStock($conn, $limit);
 $out_count = 0;
 
 foreach ($low_products as $product) {

@@ -1,16 +1,13 @@
 <?php
-require_once "models/ProductModel.php";
-require_once "models/SupplierModel.php";
-require_once "models/UserModel.php";
+require_once "models/DashboardModel.php";
 
 checkLogin($conn);
 
-$limit = getLowStockLimit($conn);
-$products = getAllProducts($conn);
-$suppliers = getAllSuppliers($conn);
+$limit = getDashboardStockLimit($conn);
+$products = getDashboardProducts($conn);
+$supplier_count = getDashboardSupplierCount($conn);
 
 $total_products = count($products);
-$supplier_count = count($suppliers);
 $total_stock = 0;
 $out_products = 0;
 $low_products = [];

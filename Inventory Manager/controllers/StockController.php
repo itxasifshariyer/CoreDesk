@@ -1,5 +1,5 @@
 <?php
-require_once "models/ProductModel.php";
+require_once "models/StockModel.php";
 
 checkLogin($conn);
 
@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         goToPage("stock");
     }
 
-    if (updateProductStock($conn, $product_id, $quantity, $price)) {
+    if (updateStockAndPrice($conn, $product_id, $quantity, $price)) {
         setMessage("Stock and price updated successfully.");
     } else {
         setMessage("Product not found or could not be updated.", "error");
@@ -27,7 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     goToPage("stock");
 }
 
-$products = getAllProducts($conn);
+$products = getStockProducts($conn);
 
 showHeader($conn, "stock", "Stock Management");
 require "views/stock.php";

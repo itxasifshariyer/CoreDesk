@@ -1,11 +1,10 @@
 <?php
-require_once "models/SupplierModel.php";
+require_once "models/SuppliersModel.php";
 
 checkLogin($conn);
 
 $errors = [];
 
-// Add supplier
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["add_supplier"])) {
     $name = trim($_POST["name"]);
     $person = trim($_POST["person"]);
@@ -24,7 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["add_supplier"])) {
     }
 
     if (count($errors) == 0) {
-        if (addSupplier($conn, $name, $person, $phone, $email, $address)) {
+        if (insertSupplier($conn, $name, $person, $phone, $email, $address)) {
             setMessage("Supplier added successfully.");
             goToPage("suppliers");
         } else {
@@ -33,9 +32,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["add_supplier"])) {
     }
 }
 
-// Delete supplier
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete_id"])) {
-    if (deleteSupplier($conn, $_POST["delete_id"])) {
+    if (removeSupplier($conn, $_POST["delete_id"])) {
         setMessage("Supplier deleted successfully.");
     } else {
         setMessage("Cannot delete this supplier because products are linked to it.", "error");
@@ -43,7 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete_id"])) {
     goToPage("suppliers");
 }
 
-$suppliers = getAllSuppliers($conn);
+$suppliers = getAllSuppliersList($conn);
 
 showHeader($conn, "suppliers", "Supplier Management");
 require "views/suppliers.php";

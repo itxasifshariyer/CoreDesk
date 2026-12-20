@@ -1,6 +1,5 @@
 <?php
-require_once "models/ProductModel.php";
-require_once "models/SupplierModel.php";
+require_once "models/AddProductModel.php";
 
 checkLogin($conn);
 
@@ -13,8 +12,8 @@ $price = "";
 $quantity = "";
 $description = "";
 
-$categories = getAllCategories($conn);
-$suppliers = getAllSuppliers($conn);
+$categories = getAddProductCategories($conn);
+$suppliers = getAddProductSuppliers($conn);
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $name = trim($_POST["productName"]);
@@ -34,12 +33,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($quantity != "" && !ctype_digit($quantity)) {
         $errors[] = "Enter a valid stock quantity.";
     }
-    if (!supplierExists($conn, $supplier)) {
+    if (!checkAddProductSupplier($conn, $supplier)) {
         $errors[] = "Please select a valid supplier.";
     }
 
     if (count($errors) == 0) {
-        $saved = addProduct($conn, $name, $brand, $category, $supplier, $price, $quantity, $description);
+        $saved = insertNewProduct($conn, $name, $brand, $category, $supplier, $price, $quantity, $description);
         if ($saved) {
             setMessage("Product added successfully.");
             goToPage("manageproducts");

@@ -1,11 +1,10 @@
 <?php
-require_once "models/UserModel.php";
+require_once "models/SettingsModel.php";
 
 checkLogin($conn);
 
 $current_user = getLoggedInUser($conn);
 
-// Save profile info
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["save_profile"])) {
     $name = trim($_POST["fullName"]);
     $email = trim($_POST["email"]);
@@ -15,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["save_profile"])) {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         setMessage("Enter a valid email address.", "error");
     } else {
-        if (updateUserProfile($conn, $current_user["id"], $name, $email)) {
+        if (updateSettingsProfile($conn, $current_user["id"], $name, $email)) {
             $_SESSION["user_name"] = $name;
             setMessage("Profile information updated.");
         } else {
@@ -25,7 +24,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["save_profile"])) {
     goToPage("settings");
 }
 
-// Change password
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["change_password"])) {
     $current_password = $_POST["currentPassword"];
     $new_password = $_POST["newPassword"];
@@ -40,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["change_password"])) {
     } elseif ($new_password != $confirm_password) {
         setMessage("New password and confirm password do not match.", "error");
     } else {
-        if (changeUserPassword($conn, $current_user["id"], $new_password)) {
+        if (updateSettingsPassword($conn, $current_user["id"], $new_password)) {
             setMessage("Password changed successfully.");
         } else {
             setMessage("Could not change password.", "error");

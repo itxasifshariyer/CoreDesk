@@ -1,14 +1,12 @@
 <?php
-require_once "models/UserModel.php";
+require_once "models/AuthModel.php";
 
-// Logout
 if (isset($_GET["page"]) && $_GET["page"] == "logout") {
     $_SESSION = [];
     session_destroy();
     goToPage("login");
 }
 
-// Already logged in
 if (getLoggedInUser($conn) != null) {
     goToPage("dashboard");
 }
@@ -17,7 +15,6 @@ $phpError = "";
 $selectedRole = "admin";
 $enteredId = "";
 
-// Handle Login (matches Asif's login flow)
 if (isset($_POST["login_btn"])) {
     $selectedRole = isset($_POST["role"]) ? trim($_POST["role"]) : "admin";
     $enteredId = isset($_POST["userid"]) ? trim($_POST["userid"]) : "";

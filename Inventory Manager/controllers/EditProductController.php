@@ -1,6 +1,5 @@
 <?php
-require_once "models/ProductModel.php";
-require_once "models/SupplierModel.php";
+require_once "models/EditProductModel.php";
 
 checkLogin($conn);
 
@@ -11,15 +10,15 @@ if (isset($_GET["id"])) {
     $product_id = $_POST["productId"];
 }
 
-$product = getProductById($conn, $product_id);
+$product = getProductForEdit($conn, $product_id);
 
 if ($product == null) {
     setMessage("Product not found.", "error");
     goToPage("manageproducts");
 }
 
-$categories = getAllCategories($conn);
-$suppliers = getAllSuppliers($conn);
+$categories = getEditCategories($conn);
+$suppliers = getEditSuppliers($conn);
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -40,12 +39,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($quantity != "" && !ctype_digit($quantity)) {
         $errors[] = "Enter a valid stock quantity.";
     }
-    if (!supplierExists($conn, $supplier)) {
+    if (!checkEditSupplier($conn, $supplier)) {
         $errors[] = "Please select a valid supplier.";
     }
 
     if (count($errors) == 0) {
-        $updated = updateProduct($conn, $product_id, $name, $brand, $category, $supplier, $price, $quantity, $description);
+        $updated = saveEditedProduct($conn, $product_id, $name, $brand, $category, $supplier, $price, $quantity, $description);
         if ($updated) {
             setMessage("Product updated successfully.");
             goToPage("manageproducts");

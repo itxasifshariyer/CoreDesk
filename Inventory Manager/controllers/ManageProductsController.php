@@ -1,12 +1,11 @@
 <?php
-require_once "models/ProductModel.php";
-require_once "models/UserModel.php";
+require_once "models/ManageProductsModel.php";
 
 checkLogin($conn);
 
-// Delete product
+// delete product
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete_id"])) {
-    $deleted = deleteProduct($conn, $_POST["delete_id"]);
+    $deleted = removeProduct($conn, $_POST["delete_id"]);
     if ($deleted) {
         setMessage("Product deleted successfully.");
     } else {
@@ -15,9 +14,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete_id"])) {
     goToPage("manageproducts");
 }
 
-$limit = getLowStockLimit($conn);
-$allProducts = getAllProducts($conn);
-$categories = getAllCategories($conn);
+$limit = getManageStockLimit($conn);
+$allProducts = getManageProducts($conn);
+$categories = getManageCategories($conn);
 
 $total_products = count($allProducts);
 $total_stock = 0;
@@ -35,7 +34,7 @@ $category_filter = "";
 if (isset($_GET["search"])) { $search = trim($_GET["search"]); }
 if (isset($_GET["category"])) { $category_filter = trim($_GET["category"]); }
 
-$filtered_products = searchProducts($conn, $search, $category_filter);
+$filtered_products = filterManageProducts($conn, $search, $category_filter);
 
 showHeader($conn, "manageproducts", "Manage Products");
 require "views/manageproducts.php";
