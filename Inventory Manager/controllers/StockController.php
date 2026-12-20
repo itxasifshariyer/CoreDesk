@@ -1,5 +1,5 @@
 <?php
-require_once BASE_PATH . "/models/Product.php";
+require_once BASE_PATH . "/models/ProductModel.php";
 
 class StockController {
     public function index() {
@@ -31,7 +31,7 @@ class StockController {
 
         $products = Product::getAll();
 
-        render_view("stock/index", [
+        render_view("stock", [
             "products" => $products
         ], "stock", "Stock Management");
     }

@@ -1,5 +1,5 @@
 <?php
-require_once BASE_PATH . "/models/Supplier.php";
+require_once BASE_PATH . "/models/SupplierModel.php";
 
 class SuppliersController {
     public function index() {
@@ -54,7 +54,7 @@ class SuppliersController {
 
         $suppliers = Supplier::getAll();
 
-        render_view("suppliers/index", [
+        render_view("suppliers", [
             "suppliers" => $suppliers,
             "errors" => $errors
         ], "suppliers", "Supplier Management");

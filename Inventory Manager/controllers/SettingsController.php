@@ -1,5 +1,5 @@
 <?php
-require_once BASE_PATH . "/models/User.php";
+require_once BASE_PATH . "/models/UserModel.php";
 
 class SettingsController {
     public function index() {
@@ -50,7 +50,7 @@ class SettingsController {
 
         $current_user = User::getCurrent();
 
-        render_view("settings/index", [
+        render_view("settings", [
             "current_user" => $current_user
         ], "settings", "Inventory Manager Settings");
     }

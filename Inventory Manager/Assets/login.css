@@ -118,3 +118,21 @@ body {
   margin: 0 0 12px;
   text-align: center;
 }
+
+.remember-row {
+  margin-bottom: 12px;
+}
+
+.remember-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #e0dce8;
+  cursor: pointer;
+}
+
+.remember-row input[type="checkbox"] {
+  width: auto;
+  cursor: pointer;
+}

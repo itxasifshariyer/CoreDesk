@@ -1,6 +1,6 @@
 <?php
-require_once BASE_PATH . "/models/Product.php";
-require_once BASE_PATH . "/models/User.php";
+require_once BASE_PATH . "/models/ProductModel.php";
+require_once BASE_PATH . "/models/UserModel.php";
 
 class LowStockController {
     public function index() {
@@ -30,7 +30,7 @@ class LowStockController {
             }
         }
 
-        render_view("stock/low_stock", [
+        render_view("low_stock", [
             "limit" => $limit,
             "low_products" => $low_products,
             "out_count" => $out_count

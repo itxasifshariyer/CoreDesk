@@ -1,6 +1,6 @@
 <?php
-require_once BASE_PATH . "/models/Product.php";
-require_once BASE_PATH . "/models/Supplier.php";
+require_once BASE_PATH . "/models/ProductModel.php";
+require_once BASE_PATH . "/models/SupplierModel.php";
 
 class AddProductController {
     public function index() {
@@ -60,7 +60,7 @@ class AddProductController {
             }
         }
 
-        render_view("products/add", [
+        render_view("add_product", [
             "errors" => $errors,
             "name" => $name,
             "brand" => $brand,

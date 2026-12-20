@@ -1,5 +1,5 @@
 <?php
-require_once BASE_PATH . "/models/User.php";
+require_once BASE_PATH . "/models/UserModel.php";
 
 class ProfileController {
     public function index() {
@@ -27,7 +27,7 @@ class ProfileController {
 
         $current_user = User::getCurrent();
 
-        render_view("profile/index", [
+        render_view("profile", [
             "current_user" => $current_user
         ], "", "Inventory Manager Profile");
     }

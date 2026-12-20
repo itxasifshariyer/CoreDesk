@@ -1,6 +1,6 @@
 <?php
-require_once BASE_PATH . "/models/Product.php";
-require_once BASE_PATH . "/models/User.php";
+require_once BASE_PATH . "/models/ProductModel.php";
+require_once BASE_PATH . "/models/UserModel.php";
 
 class ManageProductsController {
     public function index() {
@@ -24,7 +24,7 @@ class ManageProductsController {
         $category_filter = trim($_GET["category"] ?? "");
         $filtered_products = Product::filter($search, $category_filter);
 
-        render_view("products/manage", [
+        render_view("manage_products", [
             "total_products" => $stats["total_products"],
             "total_stock" => $stats["total_stock"],
             "low_count" => $stats["low_count"],
