@@ -12,7 +12,7 @@
     <form method="post" action="<?php echo pageLink('editproduct'); ?>">
         <input type="hidden" name="productId" value="<?php echo show($product["id"]); ?>">
         <label>Product ID:</label>
-        <input value="<?php echo show($product["id"]); ?>" readonly>
+        <input type="text" name="newProductId" placeholder="e.g. PRD101 or P-01" value="<?php echo show($product["id"]); ?>" required>
 
         <div class="two-columns">
             <div>

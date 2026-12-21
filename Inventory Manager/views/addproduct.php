@@ -11,6 +11,9 @@
     <?php endforeach; ?>
 
     <form method="post" action="<?php echo pageLink('addproduct'); ?>">
+        <label>Product ID:</label>
+        <input type="text" name="productId" placeholder="e.g. PRD101 or P-01" value="<?php echo show($product_id); ?>" required>
+
         <div class="two-columns">
             <div>
                 <label>Product Name:</label>

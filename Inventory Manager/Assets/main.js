@@ -67,3 +67,21 @@ function togglePassword() {
 function confirmDelete(message) {
     return confirm(message || "Are you sure you want to delete this item?");
 }
+
+// ajax live search for manage products
+function searchProducts() {
+    var searchText = document.getElementById("searchInput").value;
+    var category = document.getElementById("categorySelect").value;
+    var tableBody = document.getElementById("productTableBody");
+
+    var url = "index.php?page=manageproducts&ajax=1&search=" + encodeURIComponent(searchText) + "&category=" + encodeURIComponent(category);
+
+    var xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+            tableBody.innerHTML = this.responseText;
+        }
+    };
+    xhttp.open("GET", url, true);
+    xhttp.send();
+}

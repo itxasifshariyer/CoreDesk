@@ -4,6 +4,7 @@ require_once "models/AddProductModel.php";
 checkLogin($conn);
 
 $errors = [];
+$product_id = "";
 $name = "";
 $brand = "";
 $category = "";
@@ -16,6 +17,7 @@ $categories = getAddProductCategories($conn);
 $suppliers = getAddProductSuppliers($conn);
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $product_id = trim($_POST["productId"]);
     $name = trim($_POST["productName"]);
     $brand = trim($_POST["brand"]);
     $category = trim($_POST["category"]);
@@ -24,8 +26,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $quantity = trim($_POST["quantity"]);
     $description = trim($_POST["description"]);
 
-    if ($name == "" || $brand == "" || $category == "" || $supplier == "" || $price == "" || $quantity == "") {
+    if ($product_id == "" || $name == "" || $brand == "" || $category == "" || $supplier == "" || $price == "" || $quantity == "") {
         $errors[] = "Please fill in all required fields.";
+    }
+    if ($product_id != "" && strpos($product_id, " ") !== false) {
+        $errors[] = "Product ID cannot contain spaces.";
+    }
+    if ($product_id != "" && productIdExistsForAdd($conn, $product_id)) {
+        $errors[] = "This Product ID already exists.";
     }
     if ($price != "" && (!is_numeric($price) || $price <= 0)) {
         $errors[] = "Price must be greater than 0.";
@@ -38,7 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if (count($errors) == 0) {
-        $saved = insertNewProduct($conn, $name, $brand, $category, $supplier, $price, $quantity, $description);
+        $saved = insertNewProduct($conn, $product_id, $name, $brand, $category, $supplier, $price, $quantity, $description);
         if ($saved) {
             setMessage("Product added successfully.");
             goToPage("manageproducts");

@@ -7,7 +7,7 @@
     <h3>Profile Information</h3>
     <form method="post" action="<?php echo pageLink('settings'); ?>">
         <label>Inventory Manager ID:</label>
-        <input value="<?php echo show($current_user["id"]); ?>" readonly>
+        <input type="text" name="newUserId" value="<?php echo show($current_user["id"]); ?>" required>
 
         <div class="two-columns">
             <div>

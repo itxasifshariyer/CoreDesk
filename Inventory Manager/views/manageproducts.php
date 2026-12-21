@@ -19,8 +19,8 @@
 
     <form method="get" action="index.php" class="search-row">
         <input type="hidden" name="page" value="manageproducts">
-        <input type="text" name="search" placeholder="Search by ID, product name or brand..." value="<?php echo show($search); ?>">
-        <select name="category">
+        <input type="text" id="searchInput" name="search" onkeyup="searchProducts()" placeholder="Search by ID, product name or brand..." value="<?php echo show($search); ?>">
+        <select id="categorySelect" name="category" onchange="searchProducts()">
             <option value="">All Categories</option>
             <?php foreach ($categories as $one_category): ?>
                 <option value="<?php echo show($one_category); ?>" <?php echo $category_filter === $one_category ? "selected" : ""; ?>>
@@ -34,6 +34,7 @@
 
     <div class="table-area">
         <table class="data-table">
+            <thead>
             <tr>
                 <th>ID</th>
                 <th>Product Name</th>
@@ -44,6 +45,8 @@
                 <th>Status</th>
                 <th>Action</th>
             </tr>
+            </thead>
+            <tbody id="productTableBody">
             <?php if (count($filtered_products) > 0): ?>
                 <?php foreach ($filtered_products as $product): ?>
                     <?php $status = getStockStatus($product["quantity"], $limit); ?>
@@ -57,7 +60,7 @@
                         <td class="<?php echo $status === "In Stock" ? "good" : "low"; ?>"><?php echo show($status); ?></td>
                         <td>
                             <a class="outline-link" href="<?php echo pageLink('editproduct', $product['id']); ?>">Edit</a>
-                            <form method="post" action="<?php echo pageLink('manageproducts'); ?>" style="display:inline;" onsubmit="return confirmDeletshow('Delete this product?');">
+                            <form method="post" action="<?php echo pageLink('manageproducts'); ?>" style="display:inline;" onsubmit="return confirmDelete('Delete this product?');">
                                 <input type="hidden" name="delete_id" value="<?php echo show($product["id"]); ?>">
                                 <button type="submit" class="danger small">Delete</button>
                             </form>
@@ -67,6 +70,7 @@
             <?php else: ?>
                 <tr><td colspan="8">No products found.</td></tr>
             <?php endif; ?>
+            </tbody>
         </table>
     </div>
 </div>

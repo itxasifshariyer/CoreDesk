@@ -63,18 +63,18 @@ function filterManageProducts($conn, $search, $category) {
 
 // skip delete if used in order/cart
 function removeProduct($conn, $id) {
-    $id = (int)$id;
+    $id = mysqli_real_escape_string($conn, $id);
 
-    $row1 = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM order_items WHERE product_id = $id"));
+    $row1 = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM order_items WHERE product_id = '$id'"));
     if ($row1["total"] > 0) {
         return false;
     }
 
-    $row2 = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM cart_items WHERE product_id = $id"));
+    $row2 = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM cart_items WHERE product_id = '$id'"));
     if ($row2["total"] > 0) {
         return false;
     }
 
-    return mysqli_query($conn, "DELETE FROM products WHERE id = $id");
+    return mysqli_query($conn, "DELETE FROM products WHERE id = '$id'");
 }
 ?>

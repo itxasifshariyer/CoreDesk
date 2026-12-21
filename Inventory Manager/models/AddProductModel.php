@@ -24,7 +24,14 @@ function checkAddProductSupplier($conn, $name) {
     return $row ? true : false;
 }
 
-function insertNewProduct($conn, $name, $brand, $category, $supplier, $price, $qty, $description) {
+function productIdExistsForAdd($conn, $productId) {
+    $productId = mysqli_real_escape_string($conn, $productId);
+    $result = mysqli_query($conn, "SELECT id FROM products WHERE UPPER(id) = UPPER('$productId') LIMIT 1");
+    $row = mysqli_fetch_assoc($result);
+    return $row ? true : false;
+}
+
+function insertNewProduct($conn, $productId, $name, $brand, $category, $supplier, $price, $qty, $description) {
     $categoryEsc = mysqli_real_escape_string($conn, $category);
     $catRow = mysqli_fetch_assoc(mysqli_query($conn, "SELECT id FROM categories WHERE name = '$categoryEsc'"));
     $categoryId = $catRow ? (int)$catRow["id"] : 0;
@@ -37,14 +44,15 @@ function insertNewProduct($conn, $name, $brand, $category, $supplier, $price, $q
         return false;
     }
 
+    $productId = mysqli_real_escape_string($conn, $productId);
     $name = mysqli_real_escape_string($conn, $name);
     $brand = mysqli_real_escape_string($conn, $brand);
     $description = mysqli_real_escape_string($conn, $description);
     $price = (float)$price;
     $qty = (int)$qty;
 
-    $sql = "INSERT INTO products (name, brand, category_id, supplier_id, description, price, stock, status)
-            VALUES ('$name', '$brand', $categoryId, $supplierId, '$description', $price, $qty, 'Active')";
+    $sql = "INSERT INTO products (id, name, brand, category_id, supplier_id, description, price, stock, status)
+            VALUES ('$productId', '$name', '$brand', $categoryId, $supplierId, '$description', $price, $qty, 'Active')";
     return mysqli_query($conn, $sql);
 }
 ?>

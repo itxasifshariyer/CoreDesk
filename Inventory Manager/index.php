@@ -7,15 +7,22 @@ if (isset($_GET["page"])) {
 }
 
 if ($page == "") {
-    if (getLoggedInUser($conn) != null) {
+    if (isInventoryManagerLoggedIn($conn)) {
         $page = "dashboard";
     } else {
-        $page = "login";
+        header("Location: ../index.php");
+        exit;
     }
 }
 
-if ($page == "login" || $page == "logout") {
-    require_once "Controllers/AuthController.php";
+if ($page == "login") {
+    header("Location: ../index.php");
+    exit;
+} elseif ($page == "logout") {
+    $_SESSION = [];
+    session_destroy();
+    header("Location: ../index.php");
+    exit;
 } elseif ($page == "dashboard") {
     require_once "Controllers/DashboardController.php";
 } elseif ($page == "addproduct") {
@@ -35,6 +42,7 @@ if ($page == "login" || $page == "logout") {
 } elseif ($page == "profile") {
     require_once "Controllers/ProfileController.php";
 } else {
-    goToPage("login");
+    header("Location: ../index.php");
+    exit;
 }
 ?>

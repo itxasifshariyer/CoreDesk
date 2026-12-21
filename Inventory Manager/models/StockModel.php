@@ -10,16 +10,16 @@ function getStockProducts($conn) {
 }
 
 function updateStockAndPrice($conn, $id, $qty, $price) {
-    $id = (int)$id;
+    $id = mysqli_real_escape_string($conn, $id);
     $qty = (int)$qty;
     $price = (float)$price;
 
-    $check = mysqli_fetch_assoc(mysqli_query($conn, "SELECT id FROM products WHERE id = $id"));
+    $check = mysqli_fetch_assoc(mysqli_query($conn, "SELECT id FROM products WHERE id = '$id'"));
     if (!$check) {
         return false;
     }
 
-    $sql = "UPDATE products SET stock = $qty, price = $price WHERE id = $id";
+    $sql = "UPDATE products SET stock = $qty, price = $price WHERE id = '$id'";
     return mysqli_query($conn, $sql);
 }
 ?>

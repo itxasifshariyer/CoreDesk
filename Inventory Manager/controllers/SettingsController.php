@@ -6,15 +6,22 @@ checkLogin($conn);
 $current_user = getLoggedInUser($conn);
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["save_profile"])) {
+    $newId = trim($_POST["newUserId"]);
     $name = trim($_POST["fullName"]);
     $email = trim($_POST["email"]);
 
-    if ($name == "" || $email == "") {
-        setMessage("Please fill in your name and email.", "error");
+    if ($newId == "" || $name == "" || $email == "") {
+        setMessage("Please fill in ID, name and email.", "error");
+    } elseif (strpos($newId, " ") !== false) {
+        setMessage("Inventory Manager ID cannot contain spaces.", "error");
+    } elseif ($newId != $current_user["id"] && userIdExists($conn, $newId)) {
+        setMessage("This Inventory Manager ID already exists.", "error");
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         setMessage("Enter a valid email address.", "error");
     } else {
-        if (updateSettingsProfile($conn, $current_user["id"], $name, $email)) {
+        if (updateSettingsProfile($conn, $current_user["id"], $newId, $name, $email)) {
+            $_SESSION["user_id"] = $newId;
+            $_SESSION["userid"] = $newId;
             $_SESSION["user_name"] = $name;
             setMessage("Profile information updated.");
         } else {

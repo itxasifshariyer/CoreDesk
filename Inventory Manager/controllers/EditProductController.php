@@ -22,6 +22,7 @@ $suppliers = getEditSuppliers($conn);
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $new_id = trim($_POST["newProductId"]);
     $name = trim($_POST["productName"]);
     $brand = trim($_POST["brand"]);
     $category = trim($_POST["category"]);
@@ -30,6 +31,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $quantity = trim($_POST["quantity"]);
     $description = trim($_POST["description"]);
 
+    if ($new_id == "") {
+        $errors[] = "Product ID cannot be empty.";
+    } elseif (strpos($new_id, " ") !== false) {
+        $errors[] = "Product ID cannot contain spaces.";
+    } elseif (strtoupper($new_id) != strtoupper($product_id) && productIdExists($conn, $new_id)) {
+        $errors[] = "This Product ID already exists.";
+    }
     if ($name == "" || $brand == "" || $category == "" || $supplier == "" || $price == "" || $quantity == "") {
         $errors[] = "Please fill in all required fields.";
     }
@@ -44,7 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if (count($errors) == 0) {
-        $updated = saveEditedProduct($conn, $product_id, $name, $brand, $category, $supplier, $price, $quantity, $description);
+        $updated = saveEditedProduct($conn, $product_id, $new_id, $name, $brand, $category, $supplier, $price, $quantity, $description);
         if ($updated) {
             setMessage("Product updated successfully.");
             goToPage("manageproducts");
@@ -53,6 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
+    $product["id"] = $new_id;
     $product["name"] = $name;
     $product["brand"] = $brand;
     $product["category"] = $category;

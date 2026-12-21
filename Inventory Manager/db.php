@@ -57,9 +57,45 @@ function getLoggedInUser($conn) {
     return null;
 }
 
+// role validation for inventory manager pages
+function isInventoryManagerLoggedIn($conn) {
+    $user = getLoggedInUser($conn);
+    if ($user == null) {
+        return false;
+    }
+
+    $dbRole = isset($user["role"]) ? strtolower(trim($user["role"])) : "";
+    if ($dbRole != "inventory manager" && $dbRole != "inventory") {
+        return false;
+    }
+
+    if (isset($_SESSION["role"])) {
+        $sessRole = strtolower(trim($_SESSION["role"]));
+        if ($sessRole != "inventory" && $sessRole != "inventory manager") {
+            return false;
+        }
+    }
+
+    if (isset($_SESSION["user_role"])) {
+        $userRole = strtolower(trim($_SESSION["user_role"]));
+        if ($userRole != "inventory manager" && $userRole != "inventory") {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 function checkLogin($conn) {
     if (getLoggedInUser($conn) == null) {
-        goToPage("login");
+        header("Location: ../index.php");
+        exit;
+    }
+
+    if (!isInventoryManagerLoggedIn($conn)) {
+        setMessage("Access denied! Only Inventory Manager can open this page.", "error");
+        header("Location: ../index.php");
+        exit;
     }
 }
 
