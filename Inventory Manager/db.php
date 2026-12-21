@@ -120,7 +120,7 @@ function showHeader($conn, $activePage, $pageTitle) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo show($pageTitle); ?> - CoreDesk</title>
-    <link rel="stylesheet" href="Assets/style.css">
+    <link rel="stylesheet" href="Assets/style.css?v=3">
 </head>
 <body>
 <header class="top-header">
@@ -153,7 +153,7 @@ function showHeader($conn, $activePage, $pageTitle) {
         <a class="side-link <?php echo $activePage == "lowstock" ? "active" : ""; ?>" href="<?php echo pageLink('lowstock'); ?>">Low Stock</a>
         <a class="side-link <?php echo $activePage == "settings" ? "active" : ""; ?>" href="<?php echo pageLink('settings'); ?>">Settings</a>
         <div class="sidebar-bottom">
-            <a class="logout-link" href="<?php echo pageLink('logout'); ?>">⇥ &nbsp; Log Out</a>
+            <a class="logout-link" href="<?php echo pageLink('logout'); ?>">Log Out</a>
         </div>
     </aside>
     <main class="main">
