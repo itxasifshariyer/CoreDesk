@@ -127,13 +127,16 @@ body {
   padding-top: 17px;
 }
 .logout-link {
+  display: block;
   color: #f08ba6;
   text-decoration: none;
-  display: block;
   padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
 }
 .logout-link:hover {
-  color: white;
+  background: rgba(189, 54, 44, 0.28);
+  color: #ff9eb0;
 }
 .main {
   flex: 1;
@@ -490,4 +493,8 @@ button.small {
     display: block;
     margin-bottom: 7px;
   }
+}
+
+.site-footer strong {
+  color: #f3eaff;
 }
