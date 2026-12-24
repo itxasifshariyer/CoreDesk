@@ -5,7 +5,7 @@
 
 <div class="content-card profile-card">
     <div class="profile-top">
-        <div class="big-avatar"><img src="pics/user-face.png" alt="Profile"></div>
+        <div class="big-avatar"><img src="Assets/user-face.png" alt="Profile"></div>
         <div>
             <h3><?php echo show($current_user["name"]); ?></h3>
             <p>Inventory Manager • ID: <?php echo show($current_user["id"]); ?></p>

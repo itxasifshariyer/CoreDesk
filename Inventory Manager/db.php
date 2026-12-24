@@ -120,7 +120,7 @@ function showHeader($conn, $activePage, $pageTitle) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo show($pageTitle); ?> - CoreDesk</title>
-    <link rel="stylesheet" href="Assets/style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="top-header">
@@ -138,7 +138,7 @@ function showHeader($conn, $activePage, $pageTitle) {
             <small><?php echo show($userName); ?> (<?php echo show($userId); ?>)</small>
         </div>
         <a href="<?php echo pageLink('profile'); ?>" class="user-avatar" title="View Profile">
-            <img src="pics/user-face.png" alt="Profile">
+            <img src="Assets/user-face.png" alt="Profile">
         </a>
         <a href="<?php echo pageLink('profile'); ?>" class="profile-arrow" title="View Profile">▾</a>
     </div>
@@ -170,7 +170,7 @@ function showFooter() {
     <span>&copy; 2026 CoreDesk Computer Shop. All Rights Reserved.</span>
     <span>Inventory Manager Panel &mdash; <strong>Md. Shah Anik Ahmed Rudra</strong></span>
 </footer>
-<script src="Assets/main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
     <?php
